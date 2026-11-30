@@ -9,6 +9,11 @@
 // Cloudflare Worker that forwards the forms to Telegram (telegram-worker/worker.js).
 const FORM_ENDPOINT = 'https://assistune-form.arslanardakerem3.workers.dev';
 
+// Cloudflare Turnstile site key (public, safe to keep here) for /satis-gorusmesi/.
+// On localhost Cloudflare's always-pass test key is used instead.
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGaNPBX_NC4iClIs';
+const TURNSTILE_TEST_KEY = '1x00000000000000000000AA';
+
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 const desktopNav = window.matchMedia('(min-width: 1025px)');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initReveal();
     initServicePicker();
     document.querySelectorAll('[data-lead-form]').forEach(initLeadForm);
+    document.querySelectorAll('[data-booking]').forEach(initBooking);
 });
 
 // Deep links like /asistan/#demo: make sure we land on the section even if
@@ -280,4 +286,279 @@ function initLeadForm(form) {
             if (label) label.textContent = idleText;
         }
     });
+}
+
+/* --------------------------------------------------- satış görüşmesi */
+
+// Same rules as the Worker (telegram-worker/worker.js): Mon-Fri, 09:00-17:00
+// Istanbul time (fixed UTC+3), 15-minute slots, this week + next week, nothing
+// that starts within the next hour. The Worker re-checks everything.
+const BK = {
+    offset: 3 * 60 * 60 * 1000,
+    day: 24 * 60 * 60 * 1000,
+    start: 9 * 60,
+    end: 17 * 60,
+    step: 15,
+    lead: 60 * 60 * 1000,
+    months: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
+    days: ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'],
+    short: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum'],
+};
+
+const BOOK_ERRORS = {
+    slot_taken: 'Bu saat az önce doldu. Lütfen başka bir saat seçin.',
+    bad_slot: 'Bu saat artık seçilemiyor. Lütfen başka bir saat seçin.',
+    already_booked: 'Bu e-posta adresiyle zaten yaklaşan bir randevunuz var. Değiştirmek için onay e-postasını yanıtlayın.',
+    bad_email: 'E-posta adresi geçerli görünmüyor. Lütfen kalıcı bir e-posta adresi yazın.',
+    has_link: 'Lütfen alanlara bağlantı (link) eklemeyin.',
+    too_short: 'Lütfen adınızı ve konuyu biraz daha açık yazın.',
+    captcha_failed: 'Güvenlik doğrulaması tamamlanamadı. Lütfen tekrar deneyin.',
+    rate_limited: 'Çok fazla deneme yapıldı. Lütfen biraz sonra tekrar deneyin.',
+};
+
+function bkPad(n) { return String(n).padStart(2, '0'); }
+
+function bkId(ms) {
+    const d = new Date(ms + BK.offset);
+    return `${d.getUTCFullYear()}-${bkPad(d.getUTCMonth() + 1)}-${bkPad(d.getUTCDate())}T${bkPad(d.getUTCHours())}:${bkPad(d.getUTCMinutes())}`;
+}
+
+// Two weeks of weekdays, each with its 32 slots (UTC ms of the start).
+function bkWeeks(now) {
+    const d = new Date(now + BK.offset);
+    const dow = (d.getUTCDay() + 6) % 7;
+    const monday = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - dow) - BK.offset;
+    return [0, 1].map((w) => [0, 1, 2, 3, 4].map((i) => {
+        const dayMs = monday + (w * 7 + i) * BK.day;
+        const slots = [];
+        for (let m = BK.start; m + BK.step <= BK.end; m += BK.step) slots.push(dayMs + m * 60 * 1000);
+        return { dayMs, index: i, slots };
+    }));
+}
+
+function bkLabel(ms) {
+    const d = new Date(ms + BK.offset);
+    const e = new Date(ms + BK.step * 60 * 1000 + BK.offset);
+    return {
+        day: `${d.getUTCDate()} ${BK.months[d.getUTCMonth()]} ${BK.days[(d.getUTCDay() + 6) % 7]}`,
+        time: `${bkPad(d.getUTCHours())}:${bkPad(d.getUTCMinutes())}–${bkPad(e.getUTCHours())}:${bkPad(e.getUTCMinutes())}`,
+    };
+}
+
+function initBooking(root) {
+    const daysEl = root.querySelector('[data-days]');
+    const slotsEl = root.querySelector('[data-slots]');
+    const dayTitle = root.querySelector('[data-day-title]');
+    const weekTabs = Array.from(root.querySelectorAll('[data-week]'));
+    const form = root.querySelector('[data-booking-form]');
+    const done = root.querySelector('[data-booking-done]');
+    const picked = form.querySelector('[data-picked]');
+    const status = form.querySelector('.form-status');
+    const button = form.querySelector('button[type="submit"]');
+    const buttonLabel = button.querySelector('.btn-label');
+    const captchaEl = form.querySelector('[data-captcha]');
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const siteKey = local ? TURNSTILE_TEST_KEY : TURNSTILE_SITE_KEY;
+
+    let booked = new Set();
+    let week = 0;
+    let dayIndex = null;
+    let slot = null;
+    let widgetId = null;
+    let token = '';
+
+    const isOpen = (ms) => ms >= Date.now() + BK.lead && !booked.has(bkId(ms));
+    const show = (text, kind) => {
+        status.textContent = text;
+        status.className = 'form-status' + (kind ? ' ' + kind : '');
+    };
+
+    function renderDays() {
+        const weeks = bkWeeks(Date.now());
+        const days = weeks[week];
+        weekTabs.forEach((t) => t.setAttribute('aria-selected', String(+t.dataset.week === week)));
+        if (dayIndex === null || !days[dayIndex].slots.some(isOpen)) {
+            const first = days.find((d) => d.slots.some(isOpen));
+            dayIndex = first ? first.index : 0;
+        }
+        daysEl.innerHTML = '';
+        days.forEach((d) => {
+            const open = d.slots.filter(isOpen).length;
+            const date = new Date(d.dayMs + BK.offset);
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'book-day';
+            b.disabled = open === 0;
+            b.setAttribute('aria-pressed', String(d.index === dayIndex));
+            b.innerHTML = `<span class="bd-name">${BK.short[d.index]}</span><span class="bd-num">${date.getUTCDate()}</span><span class="bd-mon">${BK.months[date.getUTCMonth()].slice(0, 3)}</span>`;
+            b.setAttribute('aria-label', `${bkLabel(d.dayMs).day}${open ? `, ${open} boş saat` : ', boş saat yok'}`);
+            b.addEventListener('click', () => { dayIndex = d.index; renderDays(); });
+            daysEl.appendChild(b);
+        });
+        renderSlots(days[dayIndex]);
+    }
+
+    function renderSlots(day) {
+        slotsEl.innerHTML = '';
+        const open = day.slots.filter(isOpen);
+        dayTitle.textContent = open.length ? bkLabel(day.dayMs).day : 'Bu haftada boş saat kalmadı. Gelecek haftaya bakın.';
+        if (!open.length) return;
+        day.slots.forEach((ms) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'book-slot';
+            b.textContent = bkLabel(ms).time.split('–')[0];
+            b.disabled = !isOpen(ms);
+            b.setAttribute('aria-pressed', String(slot === ms));
+            if (b.disabled) b.setAttribute('aria-label', `${b.textContent}, dolu`);
+            b.addEventListener('click', () => pick(ms));
+            slotsEl.appendChild(b);
+        });
+    }
+
+    function pick(ms) {
+        slot = ms;
+        const l = bkLabel(ms);
+        picked.textContent = `${l.day}, ${l.time}`;
+        form.hidden = false;
+        root.classList.add('has-pick');
+        show('');
+        renderDays();
+        mountCaptcha();
+        if (window.matchMedia('(max-width: 900px)').matches) form.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+        form.elements.name.focus({ preventScroll: true });
+    }
+
+    function mountCaptcha() {
+        if (widgetId !== null || !siteKey) return;
+        if (!window.turnstile) { setTimeout(mountCaptcha, 300); return; }
+        widgetId = window.turnstile.render(captchaEl, {
+            sitekey: siteKey,
+            action: 'satis_gorusmesi',
+            language: 'tr',
+            appearance: 'interaction-only',
+            callback: (t) => { token = t; },
+            'expired-callback': () => { token = ''; },
+            'error-callback': () => { token = ''; },
+        });
+    }
+
+    function resetCaptcha() {
+        token = '';
+        if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
+    }
+
+    async function loadBooked() {
+        try {
+            const res = await fetch(FORM_ENDPOINT + '/slots', { cache: 'no-store' });
+            const data = await res.json();
+            if (data && Array.isArray(data.booked)) booked = new Set(data.booked);
+        } catch (e) { /* show every slot; the Worker still rejects taken ones */ }
+        renderDays();
+    }
+
+    weekTabs.forEach((t) => t.addEventListener('click', () => {
+        week = +t.dataset.week;
+        dayIndex = null;
+        renderDays();
+    }));
+
+    form.querySelector('[data-change]').addEventListener('click', () => {
+        root.querySelector('.book-cal').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+        const current = slotsEl.querySelector('[aria-pressed="true"]');
+        if (current) current.focus({ preventScroll: true });
+    });
+
+    form.addEventListener('input', (e) => {
+        if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false');
+    });
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        const fields = ['name', 'email', 'topic'];
+        let bad = null;
+        fields.forEach((f) => {
+            const empty = !String(data[f] || '').trim();
+            form.elements[f].setAttribute('aria-invalid', String(empty));
+            if (empty && !bad) bad = form.elements[f];
+        });
+        if (bad) { show('Lütfen tüm alanları doldurun.', 'err'); bad.focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(data.email.trim())) {
+            form.elements.email.setAttribute('aria-invalid', 'true');
+            show(BOOK_ERRORS.bad_email, 'err');
+            form.elements.email.focus();
+            return;
+        }
+        if (!form.elements.consent.checked) {
+            show('Devam etmek için onay kutusunu işaretleyin.', 'err');
+            form.elements.consent.focus();
+            return;
+        }
+        if (!slot || !isOpen(slot)) {
+            show(BOOK_ERRORS.bad_slot, 'err');
+            renderDays();
+            return;
+        }
+        if (!token) {
+            show('Güvenlik doğrulaması bekleniyor, birkaç saniye sonra tekrar deneyin.', 'err');
+            mountCaptcha();
+            return;
+        }
+
+        button.disabled = true;
+        button.classList.add('is-loading');
+        buttonLabel.textContent = 'Gönderiliyor…';
+        show('');
+
+        try {
+            const res = await fetch(FORM_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.assign({}, readUtm(), {
+                    form_type: 'satis_gorusmesi',
+                    name: data.name,
+                    email: data.email,
+                    topic: data.topic,
+                    website: data.website,
+                    slot: bkId(slot),
+                    turnstile: token,
+                    consent: true,
+                    page: location.pathname,
+                })),
+            });
+            const out = await res.json().catch(() => ({}));
+            if (!res.ok || !out.ok) {
+                const err = new Error(out.error || 'HTTP ' + res.status);
+                err.code = out.error;
+                throw err;
+            }
+            const l = bkLabel(slot);
+            done.querySelector('[data-done-time]').textContent = `${l.day}, ${l.time}`;
+            done.querySelectorAll('[data-done-email]').forEach((el) => { el.textContent = data.email.trim(); });
+            done.querySelector('[data-done-mail]').hidden = out.mail !== true;
+            done.querySelector('[data-done-nomail]').hidden = out.mail === true;
+            root.querySelector('.book-cal').hidden = true;
+            form.hidden = true;
+            done.hidden = false;
+            root.classList.add('is-done');
+            done.focus({ preventScroll: true });
+            root.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+        } catch (err) {
+            if (err.code === 'slot_taken' || err.code === 'bad_slot') {
+                booked.add(bkId(slot));
+                slot = null;
+                renderDays();
+            }
+            show(BOOK_ERRORS[err.code] || 'Bir sorun oluştu, lütfen tekrar deneyin.', 'err');
+            resetCaptcha();
+        } finally {
+            button.disabled = false;
+            button.classList.remove('is-loading');
+            buttonLabel.textContent = 'Randevuyu al';
+        }
+    });
+
+    renderDays();
+    loadBooked();
 }

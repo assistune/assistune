@@ -58,3 +58,50 @@ Her form bir `form_type` gönderir, Telegram mesajının başlığı buna göre 
 - Zorunlu alanlar ve telefon numarası sunucu tarafında da kontrol edilir. Kullanıcı girdisi Telegram'a gönderilmeden önce HTML olarak kaçışlanır.
 - IP başına dakikada 4 istek sınırı var (Worker örneği başına, yaklaşık). Kesin sınır için Cloudflare'de **Rate limiting** kuralı da eklenebilir.
 - Form ad ve telefon gibi kişisel veriler topluyor. Telegram'ın sunucuları yurt dışındadır. KVKK aydınlatma metninde bu aktarımın belirtilmesi gerekir (hukukçuya danışın).
+
+## Satış görüşmesi randevuları (`/satis-gorusmesi/`)
+
+Sayfa bu hafta ve gelecek hafta için hafta içi 09:00–17:00 arası 15 dakikalık saatleri gösterir. Ziyaretçi saat seçer, adını, e-postasını ve konuyu yazar. Worker randevuyu kaydeder, kişiye onay e-postası gönderir ve Telegram grubuna bildirim düşer. Bildirimdeki **Google Takvim'e ekle** bağlantısı etkinliği misafirin e-postasıyla hazır açar; kaydedince Meet bağlantısı oluşur ve davet kişiye gider.
+
+Aynı Worker kullanılır, ama üç şey daha gerekir:
+
+### 1. Veritabanı (D1)
+1. Cloudflare panelinde **Storage & Databases → D1 → Create database**. Ad: `assistune-randevu`.
+2. **Workers & Pages → assistune-form → Settings → Bindings → Add → D1 database**. Variable name: `DB`, veritabanı: `assistune-randevu`.
+Tabloyu Worker ilk istekte kendisi oluşturur.
+
+### 2. Spam doğrulaması (Turnstile)
+1. Panelde **Turnstile → Add widget**. Hostname: `assistune.com` ve `www.assistune.com`. Mode: **Managed**.
+2. **Site key** `script.js` içindeki `TURNSTILE_SITE_KEY` satırına yazılır (herkese açık bir anahtardır).
+3. **Secret key** Worker'a Secret olarak eklenir: `TURNSTILE_SECRET`.
+
+### 3. Onay e-postası (Resend, isteğe bağlı)
+Kurulmazsa randevular yine çalışır: kişiye e-posta, Telegram bildirimindeki takvim davetini kaydettiğinizde gider. Kurulunca otomatik onay e-postası kendiliğinden başlar.
+1. [resend.com](https://resend.com) hesabı açın (ücretsiz plan ayda 3.000 e-posta). **Domains → Add domain → assistune.com**. Verdiği DNS kayıtlarını (SPF/DKIM) alan adınızın DNS paneline ekleyin, doğrulanmasını bekleyin.
+2. **API Keys → Create** (izin: Sending access). Worker'a Secret olarak ekleyin: `RESEND_API_KEY`.
+3. Worker'a iki düz değişken (Variable) ekleyin:
+   - `MAIL_FROM` → `Assistune <info@assistune.com>`
+   - `MAIL_REPLY_TO` (isteğe bağlı) → yanıtların düşeceği adres
+
+`DB` ya da `TURNSTILE_SECRET` eksikse randevu formu "Bir sorun oluştu" der, hiçbir kayıt oluşmaz.
+
+### Spama karşı neler var
+- Yalnızca assistune.com'dan gelen istekler kabul edilir, IP başına dakikada 4 istek sınırı vardır.
+- Gizli tuzak alanı (bot doldurursa sessizce yok sayılır).
+- Cloudflare Turnstile: çoğu insan hiçbir şey görmez, şüpheli trafiğe doğrulama çıkar.
+- Bir e-posta adresiyle aynı anda yalnızca bir yaklaşan randevu, bir IP'den 24 saatte en fazla 3 randevu.
+- Geçici e-posta servisleri (mailinator vb.) ve metinlerde bağlantı kabul edilmez.
+- Saat sunucuda tekrar kontrol edilir: geçmiş, hafta sonu, mesai dışı, 1 saatten yakın ya da iki haftadan uzak saatler reddedilir. Aynı saati iki kişi alamaz.
+- Onay e-postasında ziyaretçinin yazdığı hiçbir şey (ad, konu) yer almaz. Böylece form başkasına istenmeyen mesaj göndermek için kullanılamaz.
+
+### Bir saati kapatmak veya randevuyu iptal etmek
+D1 panelinde **assistune-randevu → Console**:
+
+```sql
+-- O saati dolu göster (toplantınız varsa):
+INSERT INTO bookings (slot, email, created_at) VALUES ('2026-12-02T10:00', 'blok', 0);
+-- Randevuyu iptal et / saati yeniden aç:
+DELETE FROM bookings WHERE slot = '2026-12-02T10:00';
+```
+
+Saatler Türkiye saatiyle yazılır.

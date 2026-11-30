@@ -1,0 +1,67 @@
+---
+title: "Satış ekibiyle görüşün | Assistune"
+description: "Assistune ekibiyle 15 dakikalık bir Google Meet görüşmesi planlayın. Size uygun saati seçin, adınızı, e-postanızı ve konuyu yazın."
+path: "/satis-gorusmesi/"
+og_title: "Ekibimizle 15 dakika görüşün | Assistune"
+---
+        <section class="section start">
+            <div class="wrap book-wrap">
+                <div class="start-head">
+                    <h1>Ekibimizle <span class="serif">15 dakika</span> <span class="inverse">konuşalım.</span></h1>
+                    <p class="lead">Size uygun saati seçin. Görüşme Google Meet üzerinden yapılır, bağlantıyı görüşmeden önce e-postanıza göndeririz.</p>
+                </div>
+
+                <div class="book" data-booking>
+                    <div class="book-cal">
+                        <div class="book-weeks" role="tablist" aria-label="Hafta">
+                            <button type="button" class="book-week" role="tab" data-week="0" aria-selected="true">Bu hafta</button>
+                            <button type="button" class="book-week" role="tab" data-week="1" aria-selected="false">Gelecek hafta</button>
+                        </div>
+                        <div class="book-days" data-days aria-label="Gün"></div>
+                        <p class="book-day-title" data-day-title></p>
+                        <div class="book-slots" data-slots aria-label="Saat"></div>
+                        <p class="book-note">Saatler Türkiye saatidir. Hafta içi 09:00–17:00.</p>
+                    </div>
+
+                    <form class="form book-form" data-booking-form novalidate hidden>
+                        <div class="book-picked">
+                            <span class="book-picked-label">Seçtiğiniz saat</span>
+                            <strong data-picked></strong>
+                            <button type="button" class="book-change" data-change>Değiştir</button>
+                        </div>
+                        <label class="field">
+                            <span>Ad soyad</span>
+                            <input type="text" name="name" maxlength="100" autocomplete="name" required>
+                        </label>
+                        <label class="field">
+                            <span>E-posta</span>
+                            <input type="email" name="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="ornek@klinik.com" required>
+                        </label>
+                        <label class="field">
+                            <span>Ne hakkında konuşmak istersiniz?</span>
+                            <textarea name="topic" rows="3" maxlength="300" placeholder="Örn. Instagram mesajlarına yetişemiyoruz, asistanı görmek istiyoruz." required></textarea>
+                        </label>
+                        <label class="hp" aria-hidden="true">
+                            Bu alanı boş bırakın
+                            <input type="text" name="website" tabindex="-1" autocomplete="off">
+                        </label>
+                        <div class="book-captcha" data-captcha></div>
+                        <label class="consent">
+                            <input type="checkbox" name="consent" required>
+                            <span>Bilgilerimin yalnızca bu görüşme için kullanılmasını kabul ediyorum. <a href="/kvkk/">Aydınlatma metni</a></span>
+                        </label>
+                        <button type="submit" class="btn btn-ink btn-block"><span class="btn-label">Randevuyu al</span></button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <div class="book-done" data-booking-done hidden tabindex="-1">
+                        <p class="kicker">Talebiniz alındı</p>
+                        <p class="book-done-time" data-done-time></p>
+                        <p data-done-mail hidden>Onay e-postasını <strong data-done-email></strong> adresine gönderdik. Google Meet bağlantısını görüşmeden önce aynı adrese ileteceğiz.</p>
+                        <p data-done-nomail>Google Meet davetini görüşmeden önce <strong data-done-email></strong> adresine göndereceğiz.</p>
+                        <p class="book-done-sub">E-posta gelmezse gereksiz klasörünü kontrol edin.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
