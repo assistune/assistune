@@ -15,22 +15,25 @@ schema:
 ---
         <!-- HERO -->
         <section class="hero hero-home">
-            <!-- Arka plan fotoğrafı: images/hero.webp (+ hero.jpg yedeği). Ana konu sağ tarafta olmalı. -->
-            <picture class="hero-bg">
-                <source srcset="/images/hero.webp" type="image/webp">
-                <img src="/images/hero.jpg" alt="Koltuğunda gözleri kapalı, rahat bir şekilde dinlenen beyaz önlüklü bir hekim" width="2000" height="1043" fetchpriority="high" decoding="async">
-            </picture>
-            <div class="wrap hero-grid">
-                <div class="hero-copy">
-                    <h1>
-                        <span class="line serif">Kliniğinizi</span>
-                        <span class="line">stressiz</span>
-                        <span class="inverse">büyütün.</span>
-                    </h1>
-                    <p class="lead">Hastalar sizi yapay zekâda bulsun, <span class="mark">mesajlarına ilk dakikada cevap verilsin</span>, sosyal medyanız mevzuatı bilen ellerde büyüsün. Hepsi tek yerden.</p>
-                    <div class="hero-actions">
-                        <a href="/baslayalim/" class="btn btn-ink">Başlayalım <span aria-hidden="true">→</span></a>
+            <div class="wrap">
+                <p class="hero-home-head"><span>Klinikler ve doktorlar için büyüme ekosistemi</span><span>Asistan · Yapay Zekada Öne Çıkarma · Ajanslar</span></p>
+                <h1>
+                    <span class="serif">Kliniğinizi</span>
+                    <span>stressiz</span>
+                    <span class="inverse">büyütün.</span>
+                </h1>
+                <div class="hero-home-grid">
+                    <div class="hero-home-copy">
+                        <p class="lead">Hastalar sizi yapay zekâda bulsun, <span class="mark">mesajlarına ilk dakikada cevap verilsin</span>, sosyal medyanız mevzuatı bilen ellerde büyüsün. Hepsi tek yerden.</p>
+                        <div class="hero-actions">
+                            <a href="/baslayalim/" class="btn btn-ink">Başlayalım <span aria-hidden="true">→</span></a>
+                        </div>
                     </div>
+                    <!-- Fotoğraf: images/hero.webp (+ hero.jpg yedeği). Ana konu sağ tarafta olmalı. -->
+                    <picture class="hero-photo">
+                        <source srcset="/images/hero.webp" type="image/webp">
+                        <img src="/images/hero.jpg" alt="Koltuğunda gözleri kapalı, rahat bir şekilde dinlenen beyaz önlüklü bir hekim" width="2000" height="1043" fetchpriority="high" decoding="async">
+                    </picture>
                 </div>
             </div>
         </section>
