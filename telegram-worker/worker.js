@@ -476,7 +476,7 @@ async function sendConfirmation(email, slot, label, env) {
         '',
         'Saati değiştirmeniz gerekirse bu e-postayı yanıtlamanız yeterli.',
         '',
-        'Görüşmede görüşmek üzere,',
+        'Görüşmek üzere,',
         'Assistune',
         '',
         '—',
@@ -484,10 +484,11 @@ async function sendConfirmation(email, slot, label, env) {
     ].join('\n');
 
     const html = `<!doctype html><html lang="tr"><body style="margin:0;padding:24px;background:#f7f6f3;font-family:Inter,Arial,sans-serif;color:#0a0a0a">
-<div style="max-width:520px;margin:0 auto;background:#fff;border:1px solid rgba(10,10,10,.09);border-radius:16px;padding:32px">
+<div style="max-width:520px;margin:0 auto;background:#fff;border:1px solid rgba(10,10,10,.09);border-top:2px solid #0a0a0a;padding:32px">
+<a href="https://assistune.com/" style="display:inline-block;margin:0 0 28px"><img src="https://assistune.com/images/email-logo.png" width="140" height="51" alt="Assistune" style="display:block;border:0;width:140px;height:auto"></a>
 <p style="margin:0 0 16px;font-size:16px">Merhaba,</p>
 <p style="margin:0 0 20px;font-size:16px">Assistune ekibiyle görüşme talebiniz alındı.</p>
-<table role="presentation" style="width:100%;border-collapse:collapse;background:#c6f68d;border-radius:12px;margin:0 0 20px"><tr><td style="padding:16px 18px;font-size:15px;line-height:1.6">
+<table role="presentation" style="width:100%;border-collapse:collapse;background:#c6f68d;margin:0 0 20px"><tr><td style="padding:16px 18px;font-size:15px;line-height:1.6">
 <strong>${esc(label.date)}</strong><br>${esc(label.time)} (Türkiye saati)<br>Google Meet · 15 dakika</td></tr></table>
 <p style="margin:0 0 20px;font-size:15px">Toplantı bağlantısını görüşmeden önce bu e-posta adresine ayrıca göndereceğiz.</p>
 <p style="margin:0 0 8px;font-size:15px;font-weight:600">Görüşmeden en iyi şekilde yararlanmak için</p>
@@ -497,7 +498,7 @@ async function sendConfirmation(email, slot, label, env) {
 <li>Görüşmeden ne beklediğinizi önceden düşünün.</li>
 </ul>
 <p style="margin:0 0 20px;font-size:15px">Saati değiştirmeniz gerekirse bu e-postayı yanıtlamanız yeterli.</p>
-<p style="margin:0;font-size:15px">Görüşmede görüşmek üzere,<br><strong>Assistune</strong></p>
+<p style="margin:0;font-size:15px">Görüşmek üzere,<br><strong>Assistune</strong></p>
 </div>
 <p style="max-width:520px;margin:16px auto 0;font-size:12px;color:#8a8590">Bu talebi siz oluşturmadıysanız bu e-postayı dikkate almayın; size başka e-posta gönderilmeyecek.</p>
 </body></html>`;
