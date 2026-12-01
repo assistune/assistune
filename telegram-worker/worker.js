@@ -390,6 +390,21 @@ function slotLabel(id) {
     };
 }
 
+// For the visitor's own calendar (confirmation e-mail). Fixed text only.
+function customerCalendarLink(slot) {
+    const fmt = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const start = slotToMs(slot);
+    const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: 'Assistune ile görüşme',
+        dates: `${fmt(start)}/${fmt(start + SLOT_MIN * 60 * 1000)}`,
+        details: 'Google Meet üzerinden, 15 dakika. Toplantı bağlantısını görüşmeden önce e-postanıza göndereceğiz.\n\nhttps://assistune.com',
+        location: 'Google Meet',
+        ctz: 'Europe/Istanbul',
+    });
+    return `https://calendar.google.com/calendar/render?${params}`;
+}
+
 function calendarLink(slot, name, email, topic) {
     const fmt = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const start = slotToMs(slot);
@@ -467,6 +482,8 @@ async function sendConfirmation(email, slot, label, env) {
         `Saat: ${label.time} (Türkiye saati)`,
         'Görüşme: Google Meet üzerinden, 15 dakika',
         '',
+        `Google Takviminize ekleyin: ${customerCalendarLink(slot)}`,
+        '',
         'Toplantı bağlantısını görüşmeden önce bu e-posta adresine ayrıca göndereceğiz.',
         '',
         'Görüşmeden en iyi şekilde yararlanmak için:',
@@ -490,6 +507,7 @@ async function sendConfirmation(email, slot, label, env) {
 <p style="margin:0 0 20px;font-size:16px">Assistune ekibiyle görüşme talebiniz alındı.</p>
 <table role="presentation" style="width:100%;border-collapse:collapse;background:#c6f68d;margin:0 0 20px"><tr><td style="padding:16px 18px;font-size:15px;line-height:1.6">
 <strong>${esc(label.date)}</strong><br>${esc(label.time)} (Türkiye saati)<br>Google Meet · 15 dakika</td></tr></table>
+<table role="presentation" style="border-collapse:collapse;margin:0 0 24px"><tr><td style="background:#0a0a0a;border-radius:2px"><a href="${esc(customerCalendarLink(slot))}" style="display:inline-block;padding:13px 20px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none">Google Takviminize ekleyin &rarr;</a></td></tr></table>
 <p style="margin:0 0 20px;font-size:15px">Toplantı bağlantısını görüşmeden önce bu e-posta adresine ayrıca göndereceğiz.</p>
 <p style="margin:0 0 8px;font-size:15px;font-weight:600">Görüşmeden en iyi şekilde yararlanmak için</p>
 <ul style="margin:0 0 20px;padding-left:20px;font-size:15px;line-height:1.6;color:#3d3a40">
