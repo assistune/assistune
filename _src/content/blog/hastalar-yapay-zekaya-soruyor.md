@@ -8,7 +8,7 @@ order: 1
 ---
 Eskiden hasta, doktor ararken Google'a yazar, çıkan sitelere tek tek bakardı. Bugün giderek daha fazla insan aynı soruyu doğrudan bir yapay zekâya soruyor: *"İstanbul'da diz protezi için hangi doktora gidebilirim?"*, *"Adana'da hacamat yapan bir hekim önerir misin?"*
 
-Ve aldıkları cevaba güveniyorlar. Çünkü yapay zekâ onlara on mavi link değil, birkaç isim ve kısa bir açıklama veriyor.
+Ve aldıkları cevaba güveniyorlar, çünkü yapay zekâ onlara on mavi link değil, birkaç isim ve kısa bir açıklama veriyor.
 
 ## Bu neden hekimler için özellikle önemli?
 
@@ -18,7 +18,7 @@ Yapay zekâ cevapları ise farklı çalışır: Reklam göstermez, internette si
 
 ## Yapay zekâ kimi önerir?
 
-Kesin bir formül yok, ama yapay zekâ araçlarının baktığı yerler belli:
+Kesin bir formül yok ama yapay zekâ araçlarının baktığı yerler belli:
 
 - **Web siteniz:** Uzmanlık alanlarınız, tedavileriniz ve konumunuz açıkça yazıyor mu?
 - **Google İşletme profiliniz:** Bilgileriniz güncel ve eksiksiz mi?

@@ -11,8 +11,8 @@ og_title: "Assistune Asistan: Kliniğinize gelen her mesaja ilk dakikada cevap"
     ['Bot hastaya fiyat söyler mi?', 'Hayır, kendiliğinden fiyat, indirim ya da kampanya bilgisi vermez. Fiyat soruları varsayılan olarak ekibinize bırakılır.'],
     ['Hasta tıbbi bir soru sorarsa ne olur?', 'Bot teşhis koymaz ve tavsiye vermez. Tıbbi değerlendirme gerektiren sorular panelde “doktor talebi” olarak işaretlenir. Doktor müsait olduğunda sadece bunlara bakar. Bilgi kartında olmayan diğer sorular ekibinize bırakılır.'],
     ['Sekreterim konuşmaya girerse bot ne yapar?', 'Konuşmayı ekibiniz devraldığında bot o hastaya yanıt vermeyi bırakır. Panelden konuşmayı istediğiniz zaman bota geri verebilir ya da botu tüm klinik için kapatabilirsiniz.'],
-    ['Bot hangi bilgileri kullanıyor?', 'Yalnızca sizin hazırladığınız ve onayladığınız bilgi kartlarını: konum, çalışma saatleri, randevu süreci ve tedavi bilgileri.'],
-    ['Verilerimiz nerede tutuluyor?', "Konuşmalar ve lead bilgileri Türkiye'deki sunucularda saklanır."],
+    ['Bot hangi bilgileri kullanıyor?', 'Yalnızca sizin hazırlayıp onayladığınız bilgi kartlarını kullanır: konum, çalışma saatleri, randevu süreci ve tedavi bilgileri.'],
+    ['Verilerimiz nerede tutuluyor?', "Konuşmalar ve hasta bilgileri Türkiye'deki sunucularda saklanır."],
   ]
 -%>
 <%= json_ld({ '@context' => 'https://schema.org', '@graph' => [
@@ -218,7 +218,7 @@ og_title: "Assistune Asistan: Kliniğinize gelen her mesaja ilk dakikada cevap"
             <div class="wrap">
                 <div class="section-head">
                     <p class="kicker">Botun sınırları</p>
-                    <h2>Ne söyleyeceği kadar, ne <span class="serif">söylemeyeceği</span> de belli.</h2>
+                    <h2>Ne söyleyeceği de ne <span class="serif">söylemeyeceği</span> de belli.</h2>
                     <p class="section-lead">Kurallar, sağlık hizmetlerinde tanıtım yönetmeliği ve KVKK göz önünde bulundurularak sabitlenir. Klinik bazında esnetilmez.</p>
                 </div>
                 <div class="rules">
@@ -228,7 +228,7 @@ og_title: "Assistune Asistan: Kliniğinize gelen her mesaja ilk dakikada cevap"
                             <li>Yapay zekâ destekli olduğunu belirtir</li>
                             <li>Konum, çalışma saatleri ve randevu süreci hakkında bilgi verir</li>
                             <li>Tedaviler hakkında yalnızca doktor onaylı karttaki bilgiyi paylaşır</li>
-                            <li>Tıbbi değerlendirme gereken soruyu “Bunu doktorumuz değerlendirir” diyerek doktor talebi olarak işaretler</li>
+                            <li>Tıbbi değerlendirme gerektiren soruyu “Bunu doktorumuz değerlendirir” diyerek doktor talebi olarak işaretler</li>
                         </ul>
                     </div>
                     <div class="rule-col">
@@ -283,11 +283,11 @@ og_title: "Assistune Asistan: Kliniğinize gelen her mesaja ilk dakikada cevap"
                     </details>
                     <details>
                         <summary>Bot hangi bilgileri kullanıyor?</summary>
-                        <p>Yalnızca sizin hazırladığınız ve onayladığınız bilgi kartlarını: konum, çalışma saatleri, randevu süreci ve tedavi bilgileri.</p>
+                        <p>Yalnızca sizin hazırlayıp onayladığınız bilgi kartlarını kullanır: konum, çalışma saatleri, randevu süreci ve tedavi bilgileri.</p>
                     </details>
                     <details>
                         <summary>Verilerimiz nerede tutuluyor?</summary>
-                        <p>Konuşmalar ve lead bilgileri Türkiye'deki sunucularda saklanır.</p>
+                        <p>Konuşmalar ve hasta bilgileri Türkiye'deki sunucularda saklanır.</p>
                     </details>
                 </div>
             </div>

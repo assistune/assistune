@@ -12,7 +12,7 @@ Yapay zekâ da tam olarak böyle düşünür.
 
 ## Yapay zekâ neden tutarlılığa bakar?
 
-Yapay zekâ araçları cevap verirken bilgiyi birden fazla kaynaktan toplar. Kaynaklar aynı şeyi söylüyorsa bilgiye güvenir ve sizi önermekte çekinmez. Kaynaklar çelişiyorsa ya sizi hiç anmaz ya da yanlış bilgiyle anar. Bu da belki daha kötüsü.
+Yapay zekâ araçları cevap verirken bilgiyi birden fazla kaynaktan toplar. Kaynaklar aynı şeyi söylüyorsa bilgiye güvenir ve sizi önermekte çekinmez. Kaynaklar çelişiyorsa ya sizi hiç anmaz ya da yanlış bilgiyle anar. Bu belki daha da kötüdür.
 
 ## Kontrol etmeniz gereken 6 bilgi
 
