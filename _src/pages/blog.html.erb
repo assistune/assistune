@@ -2,6 +2,7 @@
 title: "Blog | Klinikler için yapay zekâ görünürlüğü rehberleri | Assistune"
 description: "Web sitesi, Google İşletme profili, hasta yorumları ve tutarlılık: kliniğinizin yapay zekâ cevaplarında yer alması için kısa ve pratik rehberler."
 path: "/blog/"
+alt: "/en/blog/"
 nav: ai
 og_title: "Assistune Blog: Klinikler için yapay zekâ görünürlüğü rehberleri"
 ---
@@ -17,7 +18,7 @@ og_title: "Assistune Blog: Klinikler için yapay zekâ görünürlüğü rehberl
                 <div class="post-cards post-cards-2">
 <%- site[:posts].each do |p| -%>
                     <a class="post-card reveal" href="<%= p['path'] %>">
-                        <span class="post-card-meta"><%= h p['readingTime'] %> okuma</span>
+                        <span class="post-card-meta"><%= h p['readingTime'] %> <%= t(:read) %></span>
                         <h2><%= h p['title'] %></h2>
                         <p><%= h p['description'] %></p>
                         <span class="card-more">Okuyun <span aria-hidden="true">→</span></span>

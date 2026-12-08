@@ -1,8 +1,16 @@
 <figure class="case reveal">
     <!-- TODO: Hekimden yazılı izin alınırsa isim ve unvan eklenecek -->
+<%- if en? -%>
+    <p class="case-label"><span class="dot dot-lime"></span> Case study</p>
+    <blockquote>
+        <p>A functional medicine physician we work with in Adana started appearing in AI answers for <span class="mark">“cupping therapy (hijama)”</span>, <span class="mark">“ozone therapy”</span> and <span class="mark">“functional medicine”</span> searches.</p>
+    </blockquote>
+    <figcaption>The physician’s name isn’t shared without their permission.</figcaption>
+<%- else -%>
     <p class="case-label"><span class="dot dot-lime"></span> Örnek vaka</p>
     <blockquote>
         <p>Adana'da fonksiyonel tıp alanında çalışan bir hekimimiz, <span class="mark">“hacamat”</span>, <span class="mark">“ozon tedavisi”</span> ve <span class="mark">“fonksiyonel tıp”</span> aramalarında, yapay zekânın verdiği cevaplarda yer almaya başladı.</p>
     </blockquote>
     <figcaption>Hekimin adı, izni olmadan paylaşılmıyor.</figcaption>
+<%- end -%>
 </figure>

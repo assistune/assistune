@@ -8,14 +8,14 @@
 <%- fields.each do |f|
       req  = f[:required]
       span = f[:full] ? ' span-2' : ''
-      opt  = req ? '' : ' <em>(isteğe bağlı)</em>'
+      opt  = req ? '' : " <em>#{t(:optional)}</em>"
 -%>
 <%- case f[:type]
     when 'select' -%>
     <label class="field<%= span %>">
         <span><%= h f[:label] %><%= opt %></span>
         <select name="<%= f[:name] %>"<%= ' required' if req %>>
-            <option value="" disabled selected>Seçin</option>
+            <option value="" disabled selected><%= t(:choose) %></option>
 <%- f[:options].each do |o| -%>
             <option value="<%= h o %>"><%= h o %></option>
 <%- end -%>
@@ -43,12 +43,12 @@
 <%- end -%>
 <%- end -%>
     <label class="hp" aria-hidden="true">
-        Bu alanı boş bırakın
+        <%= t(:honeypot) %>
         <input type="text" name="website" tabindex="-1" autocomplete="off">
     </label>
     <label class="consent span-2">
         <input type="checkbox" name="consent" required>
-        <span><%= consent %> <a href="/kvkk/">Aydınlatma metni</a></span>
+        <span><%= consent %> <a href="<%= t(:privacy_path) %>"><%= t(:privacy_link) %></a></span>
     </label>
     <button type="submit" class="btn btn-ink btn-block span-2"><span class="btn-label"><%= h submit %></span></button>
     <p class="form-status span-2" role="status" aria-live="polite"></p>

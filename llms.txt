@@ -2,7 +2,7 @@
 
 > Assistune, Türkiye'deki klinikler ve doktorlar için bir büyüme ekosistemidir: kliniklerin yapay zekâ cevaplarında doğru ve tutarlı bilgiyle bulunmasını sağlar, Instagram mesajlarına ilk dakikada yanıt veren bir asistan sunar ve klinikleri sağlık mevzuatına hakim sosyal medya ajanslarıyla eşleştirir.
 
-Assistune teşhis koymaz, tıbbi tavsiye vermez ve garanti/sonuç vaadinde bulunmaz. Hizmetler sağlık hizmetlerinde tanıtım kuralları dikkate alınarak tasarlanır. Site dili Türkçedir.
+Assistune teşhis koymaz, tıbbi tavsiye vermez ve garanti/sonuç vaadinde bulunmaz. Hizmetler sağlık hizmetlerinde tanıtım kuralları dikkate alınarak tasarlanır. Site Türkçe ve İngilizcedir; İngilizce sayfalar /en/ altındadır.
 
 ## Hizmetler
 
@@ -23,3 +23,17 @@ Assistune teşhis koymaz, tıbbi tavsiye vermez ve garanti/sonuç vaadinde bulun
 - [Web siteniz, Google profiliniz ve Instagram'ınız aynı şeyi söylüyor mu?](https://assistune.com/blog/site-google-instagram-tutarliligi/): Yapay zekâ çelişkili bilgiye güvenmez. Dijital varlıklarınızın tutarlılığı neden bu kadar önemli?
 - [Google yorumları yapay zekâ önerilerini nasıl etkiliyor?](https://assistune.com/blog/google-yorumlari-yapay-zeka/): Hastalarınızın yorumları sadece diğer hastaları değil, yapay zekâyı da etkiliyor.
 - [Klinik web sitesi yapay zekâ için nasıl optimize edilir?](https://assistune.com/blog/klinik-web-sitesi-yapay-zeka-optimizasyonu/): Yapay zekânın sizi anlaması ve önermesi için web sitenizde olması gereken temel unsurlar.
+
+## English
+
+- [Home](https://assistune.com/en/): The growth ecosystem for clinics and doctors in Turkey.
+- [Assistune Assistant](https://assistune.com/en/assistant/): AI-powered first reply to Instagram Direct messages for doctors and clinics. Uses only clinic-approved information, sorts patients into "Ready to book", "Doctor request" and "Just browsing", and hands ready patients to the front desk. Does not diagnose or quote prices on its own.
+- [AI Visibility](https://assistune.com/en/ai-visibility/): Makes a clinic's website, Google Business Profile, reviews and social media accurate and consistent; tracks visibility in ChatGPT, Gemini, Perplexity and Google AI answers with a monthly report. Free visibility analysis available.
+- [Agency matching](https://assistune.com/en/agencies/): Connects clinics, hospitals and health tourism providers with social media and advertising agencies experienced in healthcare advertising rules.
+- [Get started](https://assistune.com/en/get-started/)
+- [Blog](https://assistune.com/en/blog/)
+- [Privacy notice (KVKK)](https://assistune.com/en/privacy/)
+- [Patients are asking AI now: Is your clinic in the answer?](https://assistune.com/en/blog/patients-ask-ai/): People ask ChatGPT and Gemini when they’re looking for a doctor. Showing up in those answers is no longer optional. It’s essential.
+- [Do your website, Google profile and Instagram all say the same thing?](https://assistune.com/en/blog/website-google-instagram-consistency/): AI doesn’t trust conflicting information. Why does the consistency of your online presence matter so much?
+- [How do Google reviews shape AI recommendations?](https://assistune.com/en/blog/google-reviews-ai/): Your patients’ reviews don’t just influence other patients. They influence AI, too.
+- [How to optimize your clinic’s website for AI](https://assistune.com/en/blog/clinic-website-ai-optimization/): The essentials your website needs so AI can understand you, and recommend you.

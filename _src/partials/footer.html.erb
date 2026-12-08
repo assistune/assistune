@@ -1,28 +1,33 @@
+<%- links = FOOTER_LINKS[lang] -%>
 <footer class="footer">
     <div class="wrap footer-grid">
         <div class="footer-brand">
-            <a href="/" aria-label="Assistune ana sayfa"><img src="/logo.svg" alt="Assistune" width="88" height="32" class="footer-logo" loading="lazy"></a>
-            <p>Klinikler için büyüme ekosistemi.</p>
+            <a href="<%= t(:home) %>" aria-label="<%= t(:home_label) %>"><img src="/logo.svg" alt="Assistune" width="88" height="32" class="footer-logo" loading="lazy"></a>
+            <p><%= t(:footer_tagline) %></p>
         </div>
-        <nav class="footer-col" aria-label="Hizmetler">
-            <p class="footer-title">Hizmetler</p>
-            <a href="/asistan/">Asistan</a>
-            <a href="/yapay-zekada-one-cikarma/">Yapay Zekada Öne Çıkarma</a>
-            <a href="/ajanslar/">Ajanslar</a>
+        <nav class="footer-col" aria-label="<%= t(:f_services) %>">
+            <p class="footer-title"><%= t(:f_services) %></p>
+<%- links[:services].each do |label, href| -%>
+            <a href="<%= href %>"><%= h label %></a>
+<%- end -%>
         </nav>
-        <nav class="footer-col" aria-label="Kaynaklar">
-            <p class="footer-title">Kaynaklar</p>
-            <a href="/blog/">Blog</a>
-            <a href="/asistan/#sss">SSS</a>
+        <nav class="footer-col" aria-label="<%= t(:f_resources) %>">
+            <p class="footer-title"><%= t(:f_resources) %></p>
+<%- links[:resources].each do |label, href| -%>
+            <a href="<%= href %>"><%= h label %></a>
+<%- end -%>
         </nav>
-        <nav class="footer-col" aria-label="Kurumsal">
-            <p class="footer-title">Kurumsal</p>
-            <a href="/baslayalim/">Başlayalım</a>
-            <a href="/satis-gorusmesi/">Ekibimizle görüşün</a>
-            <a href="/kvkk/">KVKK</a>
+        <nav class="footer-col" aria-label="<%= t(:f_company) %>">
+            <p class="footer-title"><%= t(:f_company) %></p>
+<%- links[:company].each do |label, href| -%>
+            <a href="<%= href %>"><%= h label %></a>
+<%- end -%>
         </nav>
     </div>
     <div class="wrap footer-bottom">
         <p>© 2026 Assistune</p>
+<%- if alt_path -%>
+        <p class="footer-lang"><%= en? ? %(<a href="#{alt_path}" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="true">English</span>) : %(<span aria-current="true">Türkçe</span> · <a href="#{alt_path}" hreflang="en" lang="en">English</a>) %></p>
+<%- end -%>
     </div>
 </footer>

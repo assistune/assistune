@@ -13,6 +13,7 @@ require 'yaml'
 require 'json'
 require 'date'
 require 'fileutils'
+require_relative 'i18n'
 
 Encoding.default_external = Encoding::UTF_8
 Encoding.default_internal = Encoding::UTF_8
@@ -32,9 +33,28 @@ module Helpers
     s.to_s.gsub('&', '&amp;').gsub('<', '&lt;').gsub('>', '&gt;').gsub('"', '&quot;').gsub("'", '&#39;')
   end
 
-  def abs(path)
-    SITE + path
-  end
+def abs(path)
+  SITE + path
+end
+
+# Current page language ('tr' or 'en').
+def lang
+  (@page && @page['lang']) || 'tr'
+end
+
+def en?
+  lang == 'en'
+end
+
+# Interface string for the current language.
+def t(key)
+  STRINGS.fetch(lang).fetch(key)
+end
+
+# Path of the same page in the other language (nil if there is none).
+def alt_path
+  @page && @page['alt']
+end
 
   def partial(name, locals = {})
     render_erb(File.join(SRC, 'partials', "#{name}.html.erb"), locals)
@@ -58,12 +78,12 @@ module Helpers
         .gsub(/[^a-z0-9]+/, '-').gsub(/^-|-$/, '')
   end
 
-  # Shared form fields.
-  def f_name;  { name: 'name', label: 'Ad soyad', required: true, autocomplete: 'name', max: 100 }; end
-  def f_phone; { name: 'phone', label: 'Telefon', type: 'tel', required: true, autocomplete: 'tel', inputmode: 'tel', placeholder: '05xx xxx xx xx', max: 30 }; end
-  def f_org(label); { name: 'organization', label: label, required: true, autocomplete: 'organization' }; end
-  def f_city;  { name: 'city', label: 'Şehir', required: true, autocomplete: 'address-level2', max: 60 }; end
-  def f_message(label = 'Kısaca anlatın', placeholder = nil); { name: 'message', label: label, type: 'textarea', placeholder: placeholder }; end
+# Shared form fields.
+def f_name;  { name: 'name', label: t(:name), required: true, autocomplete: 'name', max: 100 }; end
+def f_phone; { name: 'phone', label: t(:phone), type: 'tel', required: true, autocomplete: 'tel', inputmode: 'tel', placeholder: t(:phone_ph), max: 30 }; end
+def f_org(label); { name: 'organization', label: label, required: true, autocomplete: 'organization' }; end
+def f_city;  { name: 'city', label: t(:city), required: true, autocomplete: 'address-level2', max: 60 }; end
+def f_message(label = t(:tell_us), placeholder = nil); { name: 'message', label: label, type: 'textarea', placeholder: placeholder }; end
 
   def faq_schema(pairs)
     {
@@ -72,10 +92,9 @@ module Helpers
     }
   end
 
-  def tr_date(date)
-    months = %w[Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık]
-    "#{date.day} #{months[date.month - 1]} #{date.year}"
-  end
+def fmt_date(date)
+  "#{date.day} #{t(:months)[date.month - 1]} #{date.year}"
+end
 end
 
 class RenderContext
@@ -147,71 +166,108 @@ end
 
 def render_page(meta, body_html)
   @page = meta
-  @site = { posts: POSTS }
+  @site = { posts: POSTS[meta['lang'] || 'tr'] }
   render_erb(File.join(SRC, 'layout.html.erb'), body: body_html)
 end
 
 # Blog posts first: pages (blog list, AI page) link to them.
-POSTS = Dir[File.join(SRC, 'content', 'blog', '*.md')].map do |file|
-  meta, body = read_front_matter(file)
-  html, toc = markdown(body)
-  meta.merge('html' => html, 'toc' => toc, 'path' => "/blog/#{meta['slug']}/")
-end.sort_by { |p| [p['order'] || 99, p['slug']] }
+# Turkish posts: content/blog/*.md -> /blog/<slug>/
+# English posts: content/blog/en/*.md -> /en/blog/<slug>/ (front matter
+# `tr_slug` names the Turkish original, so the two link to each other).
+def load_posts(dir, prefix, lang)
+  Dir[File.join(dir, '*.md')].map do |file|
+    meta, body = read_front_matter(file)
+    html, toc = markdown(body)
+    meta.merge('html' => html, 'toc' => toc, 'path' => "#{prefix}#{meta['slug']}/", 'lang' => lang)
+  end.sort_by { |p| [p['order'] || 99, p['slug']] }
+end
+
+POSTS = {
+  'tr' => load_posts(File.join(SRC, 'content', 'blog'), '/blog/', 'tr'),
+  'en' => load_posts(File.join(SRC, 'content', 'blog', 'en'), '/en/blog/', 'en'),
+}
+POSTS['en'].each do |en|
+  tr = POSTS['tr'].find { |p| p['slug'] == en['tr_slug'] } or raise "No Turkish post for #{en['slug']}"
+  en['alt'] = tr['path']
+  tr['alt'] = en['path']
+end
 
 SITEMAP = []
 
+# path -> alternate-language path, for hreflang in the sitemap.
+ALTERNATES = {}
+
 puts 'Building pages'
-Dir[File.join(SRC, 'pages', '*.html.erb')].sort.each do |file|
+page_files = Dir[File.join(SRC, 'pages', '*.html.erb')].sort.map { |f| [f, 'tr'] } +
+             Dir[File.join(SRC, 'pages', 'en', '*.html.erb')].sort.map { |f| [f, 'en'] }
+page_files.each do |file, page_lang|
   meta, body = read_front_matter(file)
+  meta['lang'] = page_lang
   @page = meta
-  @site = { posts: POSTS }
+  @site = { posts: POSTS[page_lang] }
   body_html = ERB.new(body, trim_mode: '-').result(RenderContext.new(site: @site, page: meta).instance_eval { binding })
   write(meta['path'], render_page(meta, body_html))
-  SITEMAP << meta['path'] unless meta['noindex']
+  unless meta['noindex']
+    SITEMAP << meta['path']
+    ALTERNATES[meta['path']] = meta['alt'] if meta['alt']
+  end
 end
 
 puts 'Building blog posts'
-POSTS.each do |post|
-  others = POSTS.reject { |p| p['slug'] == post['slug'] }.first(3)
-  meta = {
-    'title' => "#{post['title']} | Assistune Blog",
-    'description' => post['description'],
-    'path' => post['path'],
-    'og_title' => post['title'],
-    'post' => post,
-    'related' => others,
-    'nav' => 'ai',
-    'schema' => [{
-      '@type' => 'Article',
-      'headline' => post['title'],
+POSTS.each do |post_lang, posts|
+  strings = STRINGS[post_lang]
+  posts.each do |post|
+    others = posts.reject { |p| p['slug'] == post['slug'] }.first(3)
+    meta = {
+      'title' => "#{post['title']} | #{strings[:blog_suffix]}",
       'description' => post['description'],
-      'datePublished' => post['date'].to_s,
-      'dateModified' => (post['updated'] || post['date']).to_s,
-      'inLanguage' => 'tr-TR',
-      'mainEntityOfPage' => abs(post['path']),
-      'image' => abs('/og.png'),
-      'author' => { '@type' => 'Organization', 'name' => 'Assistune', 'url' => abs('/') },
-      'publisher' => { '@id' => abs('/#organization') },
-    }],
-  }
-  @page = meta
-  @site = { posts: POSTS }
-  write(post['path'], render_page(meta, partial('post', post: post, related: others)))
-  SITEMAP << post['path']
+      'path' => post['path'],
+      'alt' => post['alt'],
+      'lang' => post_lang,
+      'og_title' => post['title'],
+      'post' => post,
+      'related' => others,
+      'nav' => 'ai',
+      'schema' => [{
+        '@type' => 'Article',
+        'headline' => post['title'],
+        'description' => post['description'],
+        'datePublished' => post['date'].to_s,
+        'dateModified' => (post['updated'] || post['date']).to_s,
+        'inLanguage' => strings[:in_language],
+        'mainEntityOfPage' => abs(post['path']),
+        'image' => abs('/og.png'),
+        'author' => { '@type' => 'Organization', 'name' => 'Assistune', 'url' => abs('/') },
+        'publisher' => { '@id' => abs('/#organization') },
+      }],
+    }
+    @page = meta
+    @site = { posts: posts }
+    write(post['path'], render_page(meta, partial('post', post: post, related: others)))
+    SITEMAP << post['path']
+    ALTERNATES[post['path']] = post['alt'] if post['alt']
+  end
 end
 
 puts 'Building sitemap'
 today = Date.today.iso8601
-xml = +%(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n)
-SITEMAP.sort_by { |p| [p == '/' ? 0 : 1, p] }.each do |p|
-  xml << "  <url>\n    <loc>#{abs(p)}</loc>\n    <lastmod>#{today}</lastmod>\n  </url>\n"
+xml = +%(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n)
+SITEMAP.sort_by { |p| [p.start_with?('/en/') ? 1 : 0, %w[/ /en/].include?(p) ? 0 : 1, p] }.each do |p|
+  xml << "  <url>\n    <loc>#{abs(p)}</loc>\n    <lastmod>#{today}</lastmod>\n"
+  if (other = ALTERNATES[p])
+    tr_path, en_path = p.start_with?('/en/') ? [other, p] : [p, other]
+    xml << %(    <xhtml:link rel="alternate" hreflang="tr" href="#{abs(tr_path)}"/>\n)
+    xml << %(    <xhtml:link rel="alternate" hreflang="en" href="#{abs(en_path)}"/>\n)
+    xml << %(    <xhtml:link rel="alternate" hreflang="x-default" href="#{abs(tr_path)}"/>\n)
+  end
+  xml << "  </url>\n"
 end
 xml << "</urlset>\n"
 write('sitemap.xml', xml)
 
 puts 'Building llms.txt'
 @page = {}
-@site = { posts: POSTS }
+@site = { posts: POSTS['tr'], posts_en: POSTS['en'] }
 write('llms.txt', render_erb(File.join(SRC, 'llms.txt.erb')))
 
 puts 'Done.'

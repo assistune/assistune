@@ -1,0 +1,68 @@
+---
+title: "Talk to sales | Assistune"
+description: "Book a 15-minute Google Meet call with the Assistune team. Pick a time that suits you, then add your name, email and what you’d like to discuss."
+path: "/en/book-a-call/"
+alt: "/satis-gorusmesi/"
+og_title: "Let’s have a quick intro call | Assistune"
+---
+        <section class="section start">
+            <div class="wrap book-wrap">
+                <div class="start-head">
+                    <h1>Let’s have a quick <span class="serif">intro</span> <span class="inverse">call.</span></h1>
+                    <p class="lead">Pick a time that works for you on the calendar. We’ll meet on Google Meet and email you the link in advance.</p>
+                </div>
+
+                <div class="book" data-booking>
+                    <div class="book-cal">
+                        <div class="book-weeks" role="tablist" aria-label="Week">
+                            <button type="button" class="book-week" role="tab" data-week="0" aria-selected="true">This week</button>
+                            <button type="button" class="book-week" role="tab" data-week="1" aria-selected="false">Next week</button>
+                        </div>
+                        <div class="book-days" data-days aria-label="Day"></div>
+                        <p class="book-day-title" data-day-title></p>
+                        <div class="book-slots" data-slots aria-label="Time"></div>
+                        <p class="book-note">Times are in Turkey time (GMT+3). Weekdays, 09:00–17:00.</p>
+                    </div>
+
+                    <form class="form book-form" data-booking-form novalidate hidden>
+                        <div class="book-picked">
+                            <span class="book-picked-label">Your selected time</span>
+                            <strong data-picked></strong>
+                            <button type="button" class="book-change" data-change>Change</button>
+                        </div>
+                        <label class="field">
+                            <span>Full name</span>
+                            <input type="text" name="name" maxlength="100" autocomplete="name" required>
+                        </label>
+                        <label class="field">
+                            <span>Email</span>
+                            <input type="email" name="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="name@clinic.com" required>
+                        </label>
+                        <label class="field">
+                            <span>What would you like to talk about?</span>
+                            <textarea name="topic" rows="3" maxlength="300" placeholder="E.g. We can’t keep up with our Instagram messages and would like to see the assistant." required></textarea>
+                        </label>
+                        <label class="hp" aria-hidden="true">
+                            Leave this field empty
+                            <input type="text" name="website" tabindex="-1" autocomplete="off">
+                        </label>
+                        <div class="book-captcha" data-captcha></div>
+                        <label class="consent">
+                            <input type="checkbox" name="consent" required>
+                            <span>I agree that my details will be used only for this call. <a href="/en/privacy/">Privacy notice</a></span>
+                        </label>
+                        <button type="submit" class="btn btn-ink btn-block"><span class="btn-label">Book the call</span></button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <div class="book-done" data-booking-done hidden tabindex="-1">
+                        <p class="kicker">Request received</p>
+                        <p class="book-done-time" data-done-time></p>
+                        <p data-done-mail hidden>We’ve sent a confirmation email to <strong data-done-email></strong>. We’ll send the Google Meet link to the same address before the call.</p>
+                        <p data-done-nomail>We’ll send the Google Meet invitation to <strong data-done-email></strong> before the call.</p>
+                        <p class="book-done-sub">Didn’t get the email? Check your spam folder.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>

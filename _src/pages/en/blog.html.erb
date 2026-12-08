@@ -1,0 +1,34 @@
+---
+title: "Blog | AI visibility guides for clinics | Assistune"
+description: "Website, Google Business Profile, patient reviews and consistency: short, practical guides to getting your clinic into AI answers."
+path: "/en/blog/"
+alt: "/blog/"
+nav: ai
+og_title: "Assistune Blog: AI visibility guides for clinics"
+---
+        <section class="hero page-hero page-hero-sm">
+            <div class="wrap">
+                <p class="eyebrow"><span class="dot dot-lime"></span> Guides</p>
+                <h1>How does AI get to <span class="serif">know you?</span></h1>
+                <p class="lead">Website, Google profile, reviews, consistency. Short, practical guides that read easily on your phone.</p>
+            </div>
+        </section>
+        <section class="section section-tight">
+            <div class="wrap">
+                <div class="post-cards post-cards-2">
+<%- site[:posts].each do |p| -%>
+                    <a class="post-card reveal" href="<%= p['path'] %>">
+                        <span class="post-card-meta"><%= h p['readingTime'] %> <%= t(:read) %></span>
+                        <h2><%= h p['title'] %></h2>
+                        <p><%= h p['description'] %></p>
+                        <span class="card-more">Read <span aria-hidden="true">→</span></span>
+                    </a>
+<%- end -%>
+                </div>
+                <div class="post-cta post-cta-wide reveal">
+                    <p class="post-cta-title"><%= t(:cta_title) %></p>
+                    <p><%= t(:cta_text) %></p>
+                    <a href="<%= t(:analysis_path) %>" class="btn btn-lime"><%= t(:cta_btn) %> <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>

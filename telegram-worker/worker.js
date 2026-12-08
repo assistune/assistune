@@ -144,6 +144,7 @@ export default {
         const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']
             .map((k) => meta[k] || '-').join('/');
         const hasUtm = utm !== '-/-/-/-';
+        if (body.lang === 'en') lines.push('🇬🇧 Dil: İngilizce (İngilizce dönüş yapın)');
         lines.push('');
         lines.push(`🔗 Sayfa: ${esc(meta.page || '-')}${hasUtm ? ` | UTM: ${esc(utm)}` : ''}`);
         lines.push(`🕒 ${istanbulTime()}`);
@@ -246,6 +247,8 @@ const DISPOSABLE_DOMAINS = new Set([
 
 const TR_MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const TR_DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const EN_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 let tableReady = false;
 
@@ -290,6 +293,7 @@ async function bookMeeting(body, ip, env, cors) {
     const email = str(body.email, 254).toLowerCase();
     const topic = str(body.topic, 300);
     const slot = str(body.slot, 16);
+    const lang = body.lang === 'en' ? 'en' : 'tr';
 
     if (!name || !email || !topic || !slot) return fail('missing_fields');
     if (body.consent !== true) return fail('no_consent');
@@ -322,7 +326,7 @@ async function bookMeeting(body, ip, env, cors) {
 
     const label = slotLabel(slot);
     const mailOn = Boolean(env.RESEND_API_KEY && env.MAIL_FROM);
-    const mailOk = mailOn ? await sendConfirmation(email, slot, label, env) : false;
+    const mailOk = mailOn ? await sendConfirmation(email, slot, lang, env) : false;
 
     const lines = [
         '<b>📅 Yeni satış görüşmesi</b>',
@@ -331,6 +335,7 @@ async function bookMeeting(body, ip, env, cors) {
         `👤 Ad: ${esc(name)}`,
         `✉️ E-posta: ${esc(email)}`,
         `💬 Konu: ${esc(topic)}`,
+        ...(lang === 'en' ? ['🇬🇧 Dil: İngilizce (görüşme ve davet İngilizce olmalı)'] : []),
         '',
         `<a href="${esc(calendarLink(slot, name, email, topic))}">➕ Google Takvim'e ekle (Meet linki burada oluşur)</a>`,
     ];
@@ -380,25 +385,29 @@ function isBookableSlot(id, now) {
     return ms >= startMs && ms < endMs;
 }
 
-function slotLabel(id) {
+function slotLabel(id, lang = 'tr') {
     const ms = slotToMs(id);
     const d = new Date(ms + IST_OFFSET_MS);
     const e = new Date(ms + SLOT_MIN * 60 * 1000 + IST_OFFSET_MS);
     return {
-        date: `${d.getUTCDate()} ${TR_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()} ${TR_DAYS[(d.getUTCDay() + 6) % 7]}`,
+        date: lang === 'en'
+            ? `${EN_DAYS[(d.getUTCDay() + 6) % 7]}, ${d.getUTCDate()} ${EN_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`
+            : `${d.getUTCDate()} ${TR_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()} ${TR_DAYS[(d.getUTCDay() + 6) % 7]}`,
         time: `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}–${pad(e.getUTCHours())}:${pad(e.getUTCMinutes())}`,
     };
 }
 
 // For the visitor's own calendar (confirmation e-mail). Fixed text only.
-function customerCalendarLink(slot) {
+function customerCalendarLink(slot, lang = 'tr') {
     const fmt = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const start = slotToMs(slot);
     const params = new URLSearchParams({
         action: 'TEMPLATE',
-        text: 'Assistune ile görüşme',
+        text: lang === 'en' ? 'Call with Assistune' : 'Assistune ile görüşme',
         dates: `${fmt(start)}/${fmt(start + SLOT_MIN * 60 * 1000)}`,
-        details: 'Google Meet üzerinden, 15 dakika. Toplantı bağlantısını görüşmeden önce e-postanıza göndereceğiz.\n\nhttps://assistune.com',
+        details: lang === 'en'
+            ? 'On Google Meet, 15 minutes. We will email you the meeting link before the call.\n\nhttps://assistune.com/en/'
+            : 'Google Meet üzerinden, 15 dakika. Toplantı bağlantısını görüşmeden önce e-postanıza göndereceğiz.\n\nhttps://assistune.com',
         location: 'Google Meet',
         ctz: 'Europe/Istanbul',
     });
@@ -471,54 +480,94 @@ async function sendTelegram(env, text) {
 }
 
 // Only fixed text + the slot time: nothing the visitor typed goes into it.
-async function sendConfirmation(email, slot, label, env) {
-    const subject = `Görüşme talebiniz alındı: ${label.date}, ${label.time.split('–')[0]}`;
+const MAIL_TEXT = {
+    tr: {
+        subject: (date, time) => `Görüşme talebiniz alındı: ${date}, ${time}`,
+        hello: 'Merhaba,',
+        received: 'Assistune ekibiyle görüşme talebiniz alındı.',
+        date: 'Tarih', time: 'Saat', tz: 'Türkiye saati',
+        meet: 'Google Meet üzerinden, 15 dakika', meetShort: 'Google Meet · 15 dakika',
+        calendar: 'Google Takviminize ekleyin',
+        link: 'Toplantı bağlantısını görüşmeden önce bu e-posta adresine ayrıca göndereceğiz.',
+        tipsTitle: 'Görüşmeden en iyi şekilde yararlanmak için',
+        tips: [
+            'Kliniğinizi ve hastalarla şu an nasıl iletişim kurduğunuzu kısaca anlatmaya hazır olun.',
+            'Instagram hesabınızı ve web sitenizi yanınızda açık tutun.',
+            'Görüşmeden ne beklediğinizi önceden düşünün.',
+        ],
+        change: 'Saati değiştirmeniz gerekirse bu e-postayı yanıtlamanız yeterli.',
+        bye: 'Görüşmek üzere,',
+        notYou: 'Bu talebi siz oluşturmadıysanız bu e-postayı dikkate almayın; size başka e-posta gönderilmeyecek.',
+        home: 'https://assistune.com/',
+    },
+    en: {
+        subject: (date, time) => `Your call request is confirmed: ${date}, ${time}`,
+        hello: 'Hello,',
+        received: 'We’ve received your request for a call with the Assistune team.',
+        date: 'Date', time: 'Time', tz: 'Turkey time, GMT+3',
+        meet: 'On Google Meet, 15 minutes', meetShort: 'Google Meet · 15 minutes',
+        calendar: 'Add to your Google Calendar',
+        link: 'We’ll send the meeting link to this email address before the call.',
+        tipsTitle: 'To get the most out of the call',
+        tips: [
+            'Be ready to briefly describe your clinic and how you currently communicate with patients.',
+            'Keep your Instagram account and website open.',
+            'Think ahead about what you’d like to get out of the call.',
+        ],
+        change: 'Need a different time? Just reply to this email.',
+        bye: 'Talk soon,',
+        notYou: 'If you didn’t make this request, please ignore this email; you won’t receive any further emails.',
+        home: 'https://assistune.com/en/',
+    },
+};
+
+async function sendConfirmation(email, slot, lang, env) {
+    const m = MAIL_TEXT[lang] || MAIL_TEXT.tr;
+    const label = slotLabel(slot, lang);
+    const calLink = customerCalendarLink(slot, lang);
+    const subject = m.subject(label.date, label.time.split('–')[0]);
     const text = [
-        'Merhaba,',
+        m.hello,
         '',
-        'Assistune ekibiyle görüşme talebiniz alındı.',
+        m.received,
         '',
-        `Tarih: ${label.date}`,
-        `Saat: ${label.time} (Türkiye saati)`,
-        'Görüşme: Google Meet üzerinden, 15 dakika',
+        `${m.date}: ${label.date}`,
+        `${m.time}: ${label.time} (${m.tz})`,
+        m.meet,
         '',
-        `Google Takviminize ekleyin: ${customerCalendarLink(slot)}`,
+        `${m.calendar}: ${calLink}`,
         '',
-        'Toplantı bağlantısını görüşmeden önce bu e-posta adresine ayrıca göndereceğiz.',
+        m.link,
         '',
-        'Görüşmeden en iyi şekilde yararlanmak için:',
-        '- Kliniğinizi ve hastalarla şu an nasıl iletişim kurduğunuzu kısaca anlatmaya hazır olun.',
-        '- Instagram hesabınızı ve web sitenizi yanınızda açık tutun.',
-        '- Görüşmeden ne beklediğinizi önceden düşünün.',
+        `${m.tipsTitle}:`,
+        ...m.tips.map((tip) => `- ${tip}`),
         '',
-        'Saati değiştirmeniz gerekirse bu e-postayı yanıtlamanız yeterli.',
+        m.change,
         '',
-        'Görüşmek üzere,',
+        m.bye,
         'Assistune',
         '',
         '—',
-        'Bu talebi siz oluşturmadıysanız bu e-postayı dikkate almayın; size başka e-posta gönderilmeyecek.',
+        m.notYou,
     ].join('\n');
 
-    const html = `<!doctype html><html lang="tr"><body style="margin:0;padding:24px;background:#f7f6f3;font-family:Inter,Arial,sans-serif;color:#0a0a0a">
+    const html = `<!doctype html><html lang="${lang === 'en' ? 'en' : 'tr'}"><body style="margin:0;padding:24px;background:#f7f6f3;font-family:Inter,Arial,sans-serif;color:#0a0a0a">
 <div style="max-width:520px;margin:0 auto;background:#fff;border:1px solid rgba(10,10,10,.09);border-top:2px solid #0a0a0a;padding:32px">
-<a href="https://assistune.com/" style="display:inline-block;margin:0 0 28px"><img src="https://assistune.com/images/email-logo.png" width="140" height="51" alt="Assistune" style="display:block;border:0;width:140px;height:auto"></a>
-<p style="margin:0 0 16px;font-size:16px">Merhaba,</p>
-<p style="margin:0 0 20px;font-size:16px">Assistune ekibiyle görüşme talebiniz alındı.</p>
+<a href="${m.home}" style="display:inline-block;margin:0 0 28px"><img src="https://assistune.com/images/email-logo.png" width="140" height="51" alt="Assistune" style="display:block;border:0;width:140px;height:auto"></a>
+<p style="margin:0 0 16px;font-size:16px">${esc(m.hello)}</p>
+<p style="margin:0 0 20px;font-size:16px">${esc(m.received)}</p>
 <table role="presentation" style="width:100%;border-collapse:collapse;background:#c6f68d;margin:0 0 20px"><tr><td style="padding:16px 18px;font-size:15px;line-height:1.6">
-<strong>${esc(label.date)}</strong><br>${esc(label.time)} (Türkiye saati)<br>Google Meet · 15 dakika</td></tr></table>
-<table role="presentation" style="border-collapse:collapse;margin:0 0 24px"><tr><td style="background:#0a0a0a;border-radius:2px"><a href="${esc(customerCalendarLink(slot))}" style="display:inline-block;padding:13px 20px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none">Google Takviminize ekleyin &rarr;</a></td></tr></table>
-<p style="margin:0 0 20px;font-size:15px">Toplantı bağlantısını görüşmeden önce bu e-posta adresine ayrıca göndereceğiz.</p>
-<p style="margin:0 0 8px;font-size:15px;font-weight:600">Görüşmeden en iyi şekilde yararlanmak için</p>
+<strong>${esc(label.date)}</strong><br>${esc(label.time)} (${esc(m.tz)})<br>${esc(m.meetShort)}</td></tr></table>
+<table role="presentation" style="border-collapse:collapse;margin:0 0 24px"><tr><td style="background:#0a0a0a;border-radius:2px"><a href="${esc(calLink)}" style="display:inline-block;padding:13px 20px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none">${esc(m.calendar)} &rarr;</a></td></tr></table>
+<p style="margin:0 0 20px;font-size:15px">${esc(m.link)}</p>
+<p style="margin:0 0 8px;font-size:15px;font-weight:600">${esc(m.tipsTitle)}</p>
 <ul style="margin:0 0 20px;padding-left:20px;font-size:15px;line-height:1.6;color:#3d3a40">
-<li>Kliniğinizi ve hastalarla şu an nasıl iletişim kurduğunuzu kısaca anlatmaya hazır olun.</li>
-<li>Instagram hesabınızı ve web sitenizi yanınızda açık tutun.</li>
-<li>Görüşmeden ne beklediğinizi önceden düşünün.</li>
+${m.tips.map((tip) => `<li>${esc(tip)}</li>`).join('\n')}
 </ul>
-<p style="margin:0 0 20px;font-size:15px">Saati değiştirmeniz gerekirse bu e-postayı yanıtlamanız yeterli.</p>
-<p style="margin:0;font-size:15px">Görüşmek üzere,<br><strong>Assistune</strong></p>
+<p style="margin:0 0 20px;font-size:15px">${esc(m.change)}</p>
+<p style="margin:0;font-size:15px">${esc(m.bye)}<br><strong>Assistune</strong></p>
 </div>
-<p style="max-width:520px;margin:16px auto 0;font-size:12px;color:#8a8590">Bu talebi siz oluşturmadıysanız bu e-postayı dikkate almayın; size başka e-posta gönderilmeyecek.</p>
+<p style="max-width:520px;margin:16px auto 0;font-size:12px;color:#8a8590">${esc(m.notYou)}</p>
 </body></html>`;
 
     const payload = { from: env.MAIL_FROM, to: [email], subject, text, html };

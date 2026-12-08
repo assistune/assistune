@@ -1,51 +1,171 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://assistune.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/"/>
   </url>
   <url>
     <loc>https://assistune.com/ajanslar/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/ajanslar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/agencies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/ajanslar/"/>
   </url>
   <url>
     <loc>https://assistune.com/asistan/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/asistan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/assistant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/asistan/"/>
   </url>
   <url>
     <loc>https://assistune.com/baslayalim/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/baslayalim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/get-started/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/baslayalim/"/>
   </url>
   <url>
     <loc>https://assistune.com/blog/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/blog/"/>
   </url>
   <url>
     <loc>https://assistune.com/blog/google-yorumlari-yapay-zeka/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/blog/google-yorumlari-yapay-zeka/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/blog/google-reviews-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/blog/google-yorumlari-yapay-zeka/"/>
   </url>
   <url>
     <loc>https://assistune.com/blog/hastalar-yapay-zekaya-soruyor/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/blog/hastalar-yapay-zekaya-soruyor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/blog/patients-ask-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/blog/hastalar-yapay-zekaya-soruyor/"/>
   </url>
   <url>
     <loc>https://assistune.com/blog/klinik-web-sitesi-yapay-zeka-optimizasyonu/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/blog/klinik-web-sitesi-yapay-zeka-optimizasyonu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/blog/clinic-website-ai-optimization/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/blog/klinik-web-sitesi-yapay-zeka-optimizasyonu/"/>
   </url>
   <url>
     <loc>https://assistune.com/blog/site-google-instagram-tutarliligi/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/blog/site-google-instagram-tutarliligi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/blog/website-google-instagram-consistency/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/blog/site-google-instagram-tutarliligi/"/>
   </url>
   <url>
     <loc>https://assistune.com/kvkk/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/kvkk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/kvkk/"/>
   </url>
   <url>
     <loc>https://assistune.com/satis-gorusmesi/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/satis-gorusmesi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/book-a-call/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/satis-gorusmesi/"/>
   </url>
   <url>
     <loc>https://assistune.com/yapay-zekada-one-cikarma/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/yapay-zekada-one-cikarma/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/ai-visibility/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/yapay-zekada-one-cikarma/"/>
+  </url>
+  <url>
+    <loc>https://assistune.com/en/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/"/>
+  </url>
+  <url>
+    <loc>https://assistune.com/en/agencies/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/ajanslar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/agencies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/ajanslar/"/>
+  </url>
+  <url>
+    <loc>https://assistune.com/en/ai-visibility/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/yapay-zekada-one-cikarma/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/ai-visibility/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/yapay-zekada-one-cikarma/"/>
+  </url>
+  <url>
+    <loc>https://assistune.com/en/assistant/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/asistan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/assistant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/asistan/"/>
+  </url>
+  <url>
+    <loc>https://assistune.com/en/blog/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/blog/"/>
+  </url>
+  <url>
+    <loc>https://assistune.com/en/blog/clinic-website-ai-optimization/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/blog/klinik-web-sitesi-yapay-zeka-optimizasyonu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/blog/clinic-website-ai-optimization/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/blog/klinik-web-sitesi-yapay-zeka-optimizasyonu/"/>
+  </url>
+  <url>
+    <loc>https://assistune.com/en/blog/google-reviews-ai/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/blog/google-yorumlari-yapay-zeka/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/blog/google-reviews-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/blog/google-yorumlari-yapay-zeka/"/>
+  </url>
+  <url>
+    <loc>https://assistune.com/en/blog/patients-ask-ai/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/blog/hastalar-yapay-zekaya-soruyor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/blog/patients-ask-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/blog/hastalar-yapay-zekaya-soruyor/"/>
+  </url>
+  <url>
+    <loc>https://assistune.com/en/blog/website-google-instagram-consistency/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/blog/site-google-instagram-tutarliligi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/blog/website-google-instagram-consistency/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/blog/site-google-instagram-tutarliligi/"/>
+  </url>
+  <url>
+    <loc>https://assistune.com/en/book-a-call/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/satis-gorusmesi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/book-a-call/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/satis-gorusmesi/"/>
+  </url>
+  <url>
+    <loc>https://assistune.com/en/get-started/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/baslayalim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/get-started/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/baslayalim/"/>
+  </url>
+  <url>
+    <loc>https://assistune.com/en/privacy/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://assistune.com/kvkk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assistune.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assistune.com/kvkk/"/>
   </url>
 </urlset>

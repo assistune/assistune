@@ -14,6 +14,73 @@ const FORM_ENDPOINT = 'https://assistune-form.arslanardakerem3.workers.dev';
 const TURNSTILE_SITE_KEY = '0x4AAAAAAGaNPBX_NC4iClIs';
 const TURNSTILE_TEST_KEY = '1x00000000000000000000AA';
 
+// Page language: <html lang="tr|en">. English pages live under /en/.
+const LANG = document.documentElement.lang === 'en' ? 'en' : 'tr';
+const I18N = {
+    tr: {
+        menuOpen: 'Menüyü aç',
+        menuClose: 'Menüyü kapat',
+        required: 'Lütfen zorunlu alanları doldurun.',
+        badPhone: 'Telefon numarası geçerli görünmüyor. Örnek: 0532 123 45 67',
+        consent: 'Devam etmek için onay kutusunu işaretleyin.',
+        sending: 'Gönderiliyor…',
+        received: 'Talebiniz bize ulaştı.',
+        failed: 'Bir sorun oluştu, lütfen tekrar deneyin.',
+        allFields: 'Lütfen tüm alanları doldurun.',
+        captchaWait: 'Güvenlik doğrulaması bekleniyor, birkaç saniye sonra tekrar deneyin.',
+        book: 'Randevuyu al',
+        freeSlots: (n) => `, ${n} boş saat`,
+        noFreeSlots: ', boş saat yok',
+        weekFull: 'Bu haftada boş saat kalmadı. Gelecek haftaya bakın.',
+        taken: 'dolu',
+        months: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
+        days: ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'],
+        short: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum'],
+        dayLabel: (d, month, day) => `${d} ${month} ${day}`,
+        bookErrors: {
+            slot_taken: 'Bu saat az önce doldu. Lütfen başka bir saat seçin.',
+            bad_slot: 'Bu saat artık seçilemiyor. Lütfen başka bir saat seçin.',
+            already_booked: 'Bu e-posta adresiyle zaten yaklaşan bir randevunuz var. Değiştirmek için onay e-postasını yanıtlayın.',
+            bad_email: 'E-posta adresi geçerli görünmüyor. Lütfen kalıcı bir e-posta adresi yazın.',
+            has_link: 'Lütfen alanlara bağlantı (link) eklemeyin.',
+            too_short: 'Lütfen adınızı ve konuyu biraz daha açık yazın.',
+            captcha_failed: 'Güvenlik doğrulaması tamamlanamadı. Lütfen tekrar deneyin.',
+            rate_limited: 'Çok fazla deneme yapıldı. Lütfen biraz sonra tekrar deneyin.',
+        },
+    },
+    en: {
+        menuOpen: 'Open menu',
+        menuClose: 'Close menu',
+        required: 'Please fill in the required fields.',
+        badPhone: 'That phone number doesn’t look right. Please include your country code, e.g. +44 7700 900123',
+        consent: 'Please tick the consent box to continue.',
+        sending: 'Sending…',
+        received: 'We’ve received your request.',
+        failed: 'Something went wrong. Please try again.',
+        allFields: 'Please fill in all fields.',
+        captchaWait: 'Waiting for the security check. Please try again in a few seconds.',
+        book: 'Book the call',
+        freeSlots: (n) => `, ${n} free ${n === 1 ? 'slot' : 'slots'}`,
+        noFreeSlots: ', no free slots',
+        weekFull: 'No free slots left this week. Take a look at next week.',
+        taken: 'taken',
+        months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        short: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        dayLabel: (d, month, day) => `${day}, ${d} ${month}`,
+        bookErrors: {
+            slot_taken: 'That time was just taken. Please pick another one.',
+            bad_slot: 'That time can no longer be booked. Please pick another one.',
+            already_booked: 'You already have an upcoming call booked with this email address. To change it, reply to the confirmation email.',
+            bad_email: 'That email address doesn’t look valid. Please use a permanent email address.',
+            has_link: 'Please don’t include links in the fields.',
+            too_short: 'Please write your name and topic in a bit more detail.',
+            captcha_failed: 'The security check couldn’t be completed. Please try again.',
+            rate_limited: 'Too many attempts. Please try again in a little while.',
+        },
+    },
+}[LANG];
+
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 const desktopNav = window.matchMedia('(min-width: 1025px)');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -124,7 +191,7 @@ function initMobileMenu() {
         menu.classList.toggle('open', open);
         document.body.classList.toggle('menu-open', open);
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+        toggle.setAttribute('aria-label', open ? I18N.menuClose : I18N.menuOpen);
     };
 
     toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
@@ -179,12 +246,14 @@ function readUtm() {
 
 /* --------------------------------------------------------- service cards */
 
-// /baslayalim/: radio cards + ?hizmet=asistan|ai|ajans|genel preselect.
+// /baslayalim/ and /en/get-started/: radio cards + ?hizmet= (or ?service=)
+// asistan|ai|ajans|genel preselect.
 function initServicePicker() {
     const picker = document.querySelector('[data-service-picker]');
     if (!picker) return;
     try {
-        const wanted = new URLSearchParams(location.search).get('hizmet');
+        const params = new URLSearchParams(location.search);
+        const wanted = params.get('hizmet') || params.get('service');
         const input = wanted && picker.querySelector(`input[data-key="${CSS.escape(wanted)}"]`);
         if (input) input.checked = true;
     } catch (e) { /* ignore */ }
@@ -239,19 +308,19 @@ function initLeadForm(form) {
             if (empty && !firstInvalid) firstInvalid = el;
         });
         if (firstInvalid) {
-            show('Lütfen zorunlu alanları doldurun.', 'err');
+            show(I18N.required, 'err');
             firstInvalid.focus();
             return;
         }
         const phone = form.elements.phone;
         if (!isValidPhone(data.phone)) {
             mark(phone, true);
-            show('Telefon numarası geçerli görünmüyor. Örnek: 0532 123 45 67', 'err');
+            show(I18N.badPhone, 'err');
             phone.focus();
             return;
         }
         if (!form.elements.consent.checked) {
-            show('Devam etmek için onay kutusunu işaretleyin.', 'err');
+            show(I18N.consent, 'err');
             form.elements.consent.focus();
             return;
         }
@@ -260,12 +329,13 @@ function initLeadForm(form) {
         const payload = Object.assign({}, data, readUtm(), {
             form_type: form.dataset.formType,
             consent: true,
+            lang: LANG,
             page: location.pathname + location.hash,
         });
 
         button.disabled = true;
         button.classList.add('is-loading');
-        if (label) label.textContent = 'Gönderiliyor…';
+        if (label) label.textContent = I18N.sending;
         show('');
 
         try {
@@ -277,9 +347,9 @@ function initLeadForm(form) {
             if (!res.ok) throw new Error('HTTP ' + res.status);
             form.reset();
             if (form.querySelector('[data-service-picker]')) initServicePicker();
-            show(form.dataset.success || 'Talebiniz bize ulaştı.', 'ok');
+            show(form.dataset.success || I18N.received, 'ok');
         } catch (err) {
-            show('Bir sorun oluştu, lütfen tekrar deneyin.', 'err');
+            show(I18N.failed, 'err');
         } finally {
             button.disabled = false;
             button.classList.remove('is-loading');
@@ -300,21 +370,12 @@ const BK = {
     end: 17 * 60,
     step: 15,
     lead: 60 * 60 * 1000,
-    months: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
-    days: ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'],
-    short: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum'],
+    months: I18N.months,
+    days: I18N.days,
+    short: I18N.short,
 };
 
-const BOOK_ERRORS = {
-    slot_taken: 'Bu saat az önce doldu. Lütfen başka bir saat seçin.',
-    bad_slot: 'Bu saat artık seçilemiyor. Lütfen başka bir saat seçin.',
-    already_booked: 'Bu e-posta adresiyle zaten yaklaşan bir randevunuz var. Değiştirmek için onay e-postasını yanıtlayın.',
-    bad_email: 'E-posta adresi geçerli görünmüyor. Lütfen kalıcı bir e-posta adresi yazın.',
-    has_link: 'Lütfen alanlara bağlantı (link) eklemeyin.',
-    too_short: 'Lütfen adınızı ve konuyu biraz daha açık yazın.',
-    captcha_failed: 'Güvenlik doğrulaması tamamlanamadı. Lütfen tekrar deneyin.',
-    rate_limited: 'Çok fazla deneme yapıldı. Lütfen biraz sonra tekrar deneyin.',
-};
+const BOOK_ERRORS = I18N.bookErrors;
 
 function bkPad(n) { return String(n).padStart(2, '0'); }
 
@@ -340,7 +401,7 @@ function bkLabel(ms) {
     const d = new Date(ms + BK.offset);
     const e = new Date(ms + BK.step * 60 * 1000 + BK.offset);
     return {
-        day: `${d.getUTCDate()} ${BK.months[d.getUTCMonth()]} ${BK.days[(d.getUTCDay() + 6) % 7]}`,
+        day: I18N.dayLabel(d.getUTCDate(), BK.months[d.getUTCMonth()], BK.days[(d.getUTCDay() + 6) % 7]),
         time: `${bkPad(d.getUTCHours())}:${bkPad(d.getUTCMinutes())}–${bkPad(e.getUTCHours())}:${bkPad(e.getUTCMinutes())}`,
     };
 }
@@ -391,7 +452,7 @@ function initBooking(root) {
             b.disabled = open === 0;
             b.setAttribute('aria-pressed', String(d.index === dayIndex));
             b.innerHTML = `<span class="bd-name">${BK.short[d.index]}</span><span class="bd-num">${date.getUTCDate()}</span><span class="bd-mon">${BK.months[date.getUTCMonth()].slice(0, 3)}</span>`;
-            b.setAttribute('aria-label', `${bkLabel(d.dayMs).day}${open ? `, ${open} boş saat` : ', boş saat yok'}`);
+            b.setAttribute('aria-label', `${bkLabel(d.dayMs).day}${open ? I18N.freeSlots(open) : I18N.noFreeSlots}`);
             b.addEventListener('click', () => { dayIndex = d.index; renderDays(); });
             daysEl.appendChild(b);
         });
@@ -401,7 +462,7 @@ function initBooking(root) {
     function renderSlots(day) {
         slotsEl.innerHTML = '';
         const open = day.slots.filter(isOpen);
-        dayTitle.textContent = open.length ? bkLabel(day.dayMs).day : 'Bu haftada boş saat kalmadı. Gelecek haftaya bakın.';
+        dayTitle.textContent = open.length ? bkLabel(day.dayMs).day : I18N.weekFull;
         if (!open.length) return;
         day.slots.forEach((ms) => {
             const b = document.createElement('button');
@@ -410,7 +471,7 @@ function initBooking(root) {
             b.textContent = bkLabel(ms).time.split('–')[0];
             b.disabled = !isOpen(ms);
             b.setAttribute('aria-pressed', String(slot === ms));
-            if (b.disabled) b.setAttribute('aria-label', `${b.textContent}, dolu`);
+            if (b.disabled) b.setAttribute('aria-label', `${b.textContent}, ${I18N.taken}`);
             b.addEventListener('click', () => pick(ms));
             slotsEl.appendChild(b);
         });
@@ -435,7 +496,7 @@ function initBooking(root) {
         widgetId = window.turnstile.render(captchaEl, {
             sitekey: siteKey,
             action: 'satis_gorusmesi',
-            language: 'tr',
+            language: LANG,
             appearance: 'interaction-only',
             callback: (t) => { token = t; },
             'expired-callback': () => { token = ''; },
@@ -483,7 +544,7 @@ function initBooking(root) {
             form.elements[f].setAttribute('aria-invalid', String(empty));
             if (empty && !bad) bad = form.elements[f];
         });
-        if (bad) { show('Lütfen tüm alanları doldurun.', 'err'); bad.focus(); return; }
+        if (bad) { show(I18N.allFields, 'err'); bad.focus(); return; }
         if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(data.email.trim())) {
             form.elements.email.setAttribute('aria-invalid', 'true');
             show(BOOK_ERRORS.bad_email, 'err');
@@ -491,7 +552,7 @@ function initBooking(root) {
             return;
         }
         if (!form.elements.consent.checked) {
-            show('Devam etmek için onay kutusunu işaretleyin.', 'err');
+            show(I18N.consent, 'err');
             form.elements.consent.focus();
             return;
         }
@@ -501,14 +562,14 @@ function initBooking(root) {
             return;
         }
         if (!token) {
-            show('Güvenlik doğrulaması bekleniyor, birkaç saniye sonra tekrar deneyin.', 'err');
+            show(I18N.captchaWait, 'err');
             mountCaptcha();
             return;
         }
 
         button.disabled = true;
         button.classList.add('is-loading');
-        buttonLabel.textContent = 'Gönderiliyor…';
+        buttonLabel.textContent = I18N.sending;
         show('');
 
         try {
@@ -524,6 +585,7 @@ function initBooking(root) {
                     slot: bkId(slot),
                     turnstile: token,
                     consent: true,
+                    lang: LANG,
                     page: location.pathname,
                 })),
             });
@@ -550,12 +612,12 @@ function initBooking(root) {
                 slot = null;
                 renderDays();
             }
-            show(BOOK_ERRORS[err.code] || 'Bir sorun oluştu, lütfen tekrar deneyin.', 'err');
+            show(BOOK_ERRORS[err.code] || I18N.failed, 'err');
             resetCaptcha();
         } finally {
             button.disabled = false;
             button.classList.remove('is-loading');
-            buttonLabel.textContent = 'Randevuyu al';
+            buttonLabel.textContent = I18N.book;
         }
     });
 

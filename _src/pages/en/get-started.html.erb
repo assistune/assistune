@@ -1,0 +1,37 @@
+---
+title: "Get started | Assistune"
+description: "Assistant, AI visibility or agency matching. Choose where to start, fill in the short form, and we’ll map out the best path for you together."
+path: "/en/get-started/"
+alt: "/baslayalim/"
+og_title: "Where would you like to start? | Assistune"
+---
+<%-
+  picker = <<~HTML
+    <fieldset class="picker span-2" data-service-picker>
+        <legend class="sr-only">What do you need help with?</legend>
+        <label class="pick"><input type="radio" name="service" value="Assistant" data-key="asistan" required><span class="pick-body"><span class="pick-q">I can’t keep up with my Instagram messages</span><span class="pick-a">Assistant</span></span></label>
+        <label class="pick"><input type="radio" name="service" value="AI visibility" data-key="ai"><span class="pick-body"><span class="pick-q">I want to show up in AI answers</span><span class="pick-a">AI visibility</span></span></label>
+        <label class="pick"><input type="radio" name="service" value="Agency" data-key="ajans"><span class="pick-body"><span class="pick-q">I want to find the right agency</span><span class="pick-a">Agency</span></span></label>
+        <label class="pick"><input type="radio" name="service" value="General (not sure)" data-key="genel"><span class="pick-body"><span class="pick-q">I’m not sure yet</span><span class="pick-a">General</span></span></label>
+    </fieldset>
+  HTML
+-%>
+        <section class="section start">
+            <div class="wrap start-wrap">
+                <div class="start-head">
+                    <h1>Where would you like <span class="serif">to start?</span></h1>
+                    <p class="lead">Not sure? Pick “I’m not sure yet” and we’ll decide together.</p>
+                </div>
+<%= partial('lead_form',
+      type: 'baslayalim', id: 'start-form', extra_class: 'form-start',
+      before_fields: picker,
+      submit: 'Send',
+      success: 'We’ve received your request. We’ll call you shortly and map out the best path together.',
+      consent: 'I agree that my details will be used only to contact me about my request.',
+      fields: [
+        f_name, f_phone,
+        f_org('Clinic name'), f_city,
+        f_message('Tell us briefly'),
+      ]) %>
+            </div>
+        </section>

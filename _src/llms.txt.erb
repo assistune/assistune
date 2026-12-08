@@ -2,7 +2,7 @@
 
 > Assistune, Türkiye'deki klinikler ve doktorlar için bir büyüme ekosistemidir: kliniklerin yapay zekâ cevaplarında doğru ve tutarlı bilgiyle bulunmasını sağlar, Instagram mesajlarına ilk dakikada yanıt veren bir asistan sunar ve klinikleri sağlık mevzuatına hakim sosyal medya ajanslarıyla eşleştirir.
 
-Assistune teşhis koymaz, tıbbi tavsiye vermez ve garanti/sonuç vaadinde bulunmaz. Hizmetler sağlık hizmetlerinde tanıtım kuralları dikkate alınarak tasarlanır. Site dili Türkçedir.
+Assistune teşhis koymaz, tıbbi tavsiye vermez ve garanti/sonuç vaadinde bulunmaz. Hizmetler sağlık hizmetlerinde tanıtım kuralları dikkate alınarak tasarlanır. Site Türkçe ve İngilizcedir; İngilizce sayfalar /en/ altındadır.
 
 ## Hizmetler
 
@@ -20,5 +20,18 @@ Assistune teşhis koymaz, tıbbi tavsiye vermez ve garanti/sonuç vaadinde bulun
 ## Rehber yazılar
 
 <%- site[:posts].each do |p| -%>
+- [<%= p['title'] %>](<%= abs(p['path']) %>): <%= p['description'] %>
+<%- end -%>
+
+## English
+
+- [Home](https://assistune.com/en/): The growth ecosystem for clinics and doctors in Turkey.
+- [Assistune Assistant](https://assistune.com/en/assistant/): AI-powered first reply to Instagram Direct messages for doctors and clinics. Uses only clinic-approved information, sorts patients into "Ready to book", "Doctor request" and "Just browsing", and hands ready patients to the front desk. Does not diagnose or quote prices on its own.
+- [AI Visibility](https://assistune.com/en/ai-visibility/): Makes a clinic's website, Google Business Profile, reviews and social media accurate and consistent; tracks visibility in ChatGPT, Gemini, Perplexity and Google AI answers with a monthly report. Free visibility analysis available.
+- [Agency matching](https://assistune.com/en/agencies/): Connects clinics, hospitals and health tourism providers with social media and advertising agencies experienced in healthcare advertising rules.
+- [Get started](https://assistune.com/en/get-started/)
+- [Blog](https://assistune.com/en/blog/)
+- [Privacy notice (KVKK)](https://assistune.com/en/privacy/)
+<%- site[:posts_en].each do |p| -%>
 - [<%= p['title'] %>](<%= abs(p['path']) %>): <%= p['description'] %>
 <%- end -%>

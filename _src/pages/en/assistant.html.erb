@@ -1,0 +1,344 @@
+---
+title: "Assistune Assistant | First replies to your Instagram DMs, ready patients to your front desk"
+description: "Assistune Assistant greets the first messages in doctors’ and clinics’ Instagram DMs with AI, sorts patients, and hands the ones ready to book over to your front desk."
+path: "/en/assistant/"
+alt: "/asistan/"
+nav: asistan
+og_title: "Assistune Assistant: every message to your clinic, answered in the first minute"
+---
+<%-
+  faq = [
+    ['Which channels does it work on?', 'Right now it works in Instagram Direct messages. WhatsApp support is planned for a later phase.'],
+    ['Will the bot quote prices to patients?', 'No. It never brings up prices, discounts or promotions on its own. Price questions are left to your team by default.'],
+    ['What if a patient asks a medical question?', 'The bot doesn’t diagnose or give medical advice. Questions that need a medical opinion are flagged as a “doctor request” in the inbox, so the doctor only looks at those when they have a moment. Any other question that isn’t covered by an info card is left to your team.'],
+    ['What happens if my receptionist jumps into the conversation?', 'As soon as your team takes over a conversation, the bot stops replying to that patient. You can hand the conversation back to the bot from the inbox at any time, or switch the bot off for the whole clinic.'],
+    ['What information does the bot use?', 'Only the info cards you prepare and approve: location, opening hours, booking process and treatment information.'],
+    ['Where is our data stored?', 'Conversations and patient information are stored on servers in Turkey.'],
+  ]
+-%>
+<%= json_ld({ '@context' => 'https://schema.org', '@graph' => [
+  { '@type' => 'Service', 'name' => 'Assistune Assistant', 'serviceType' => 'AI-powered first-response assistant for Instagram messages', 'provider' => { '@id' => abs('/#organization') }, 'areaServed' => 'TR', 'audience' => { '@type' => 'Audience', 'audienceType' => 'Doctors, clinics and social media managers in healthcare' }, 'url' => abs('/en/assistant/') },
+  faq_schema(faq),
+] }) %>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="dot dot-lime"></span> The Instagram assistant for doctors and clinics</p>
+                    <h1>
+                        <span class="line serif">Every message to your clinic,</span>
+                        <span class="line">answered in the</span>
+                        <span class="inverse">first&nbsp;minute.</span>
+                    </h1>
+                    <p class="lead">
+                        Assistune is an AI assistant that instantly replies to every patient who messages your clinic on Instagram. It greets them, figures out who <span class="mark">really wants an appointment</span>, and brings you only what actually needs your attention.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#demo" class="btn btn-ink">Request a demo</a>
+                        <a href="#how" class="btn btn-ghost">How does it work?</a>
+                    </div>
+                    <p class="hero-note">The bot doesn’t close the sale. Your team does. The bot protects your time.</p>
+                </div>
+
+                <div class="hero-visual" aria-label="A sample Instagram conversation">
+                    <div class="dm">
+                        <div class="dm-head">
+                            <div class="avatar" aria-hidden="true">C</div>
+                            <div>
+                                <div class="dm-name">Your clinic’s account</div>
+                                <div class="dm-sub">Instagram · Direct</div>
+                            </div>
+                        </div>
+                        <div class="dm-body">
+                            <div class="msg msg-in">Hi, could I get some info about implants? I’d be coming from Germany.</div>
+                            <div class="msg msg-out">
+                                <span class="msg-tag">AI assistant</span>
+                                Hi! I’m the clinic’s AI assistant. I can tell you about the implant process. When are you thinking of coming?
+                            </div>
+                            <div class="msg msg-in">Within a month. Could you call me in the evening? +49 ··· ··· 42</div>
+                            <div class="msg msg-out">
+                                <span class="msg-tag">AI assistant</span>
+                                Of course. I’m passing your number to our team, and they’ll call you in the evening.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="handoff">
+                        <div class="handoff-top">
+                            <span class="handoff-label">Handed to front desk</span>
+                            <span class="tag tag-hot">Ready to book</span>
+                        </div>
+                        <p class="handoff-summary">Germany · dental implant · within 1 month · wants an evening call</p>
+                        <div class="chips">
+                            <span class="chip">Shared phone</span>
+                            <span class="chip">Asked for a call</span>
+                            <span class="chip">Within 1 month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEM -->
+        <section class="band">
+            <div class="wrap problem-grid">
+                <div class="problem-item">
+                    <div class="problem-num">50+</div>
+                    <p>Messages a single promoted video can bring in.</p>
+                </div>
+                <div class="problem-item">
+                    <div class="problem-num">4 <span class="serif">questions</span></div>
+                    <p>Most messages ask the same things: location, opening hours, treatment info, how to book.</p>
+                </div>
+                <div class="problem-item">
+                    <div class="problem-num">0 <span class="serif">min</span></div>
+                    <p>The time a doctor can spare for these messages. The load falls on the receptionist or the social media manager.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW -->
+        <section class="section" id="how">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="kicker">How it works</p>
+                    <h2>The bot makes first contact. <span class="serif">Your team</span> closes.</h2>
+                </div>
+                <ol class="steps">
+                    <li class="step">
+                        <span class="step-no">01</span>
+                        <h3>Greets</h3>
+                        <p>Patients get a reply the moment they write. The bot says right away that the conversation is AI-powered.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-no">02</span>
+                        <h3>Informs</h3>
+                        <p>For location, hours, booking process and treatments, it uses only the information on the info cards you’ve approved.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-no">03</span>
+                        <h3>Sorts</h3>
+                        <p>Did they share a phone number? Ask about an appointment? When do they want to come in? It separates who really wants to book from who’s just looking.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-no">04</span>
+                        <h3>Hands off</h3>
+                        <p>It passes ready patients to your front desk with a one-line summary. Once your team takes over, the bot goes quiet.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- TEMPERATURE -->
+        <section class="section section-alt" id="sorting">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="kicker">Patient sorting</p>
+                    <h2>Don’t guess who to call first. <span class="serif">See it.</span></h2>
+                    <p class="section-lead">Every conversation lands in one of three groups, with the reason written right next to it: did they share a phone number, ask about an appointment, say when they want to come? Your receptionist knows who to focus on, and you only look at the questions meant for you.</p>
+                </div>
+                <div class="sorts">
+                    <article class="sort-card">
+                        <div class="sort-card-head"><span class="tag tag-hot">Ready to book</span></div>
+                        <h3>Sent straight to the front desk</h3>
+                        <p class="reason">“Shared a phone number, wants to come within a month, asked about an appointment.”</p>
+                    </article>
+                    <article class="sort-card">
+                        <div class="sort-card-head"><span class="tag tag-doctor">Doctor request</span></div>
+                        <h3>Comes to you, whenever you’re free</h3>
+                        <p class="reason">“Is this symptom normal after my treatment?”</p>
+                    </article>
+                    <article class="sort-card">
+                        <div class="sort-card-head"><span class="tag tag-info">Just browsing</span></div>
+                        <h3>Goes on the follow-up list</h3>
+                        <p class="reason">“Just gathering info, I’ll think about it later.”</p>
+                    </article>
+                </div>
+                <p class="fine">As your receptionist marks outcomes (booked, showed up, no-show, unreachable), you see which content actually brings in patients.</p>
+            </div>
+        </section>
+
+        <!-- PANEL -->
+        <section class="section" id="panel">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="kicker">Inbox</p>
+                    <h2><span class="mark">One</span> inbox for your whole team.</h2>
+                </div>
+                <div class="features">
+                    <div class="feature">
+                        <h3>Every conversation in one place</h3>
+                        <p>The bot’s replies and what your team writes on Instagram show up in the same conversation history.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Take over, hand back</h3>
+                        <p>Take over a conversation or hand it back to the bot in one click. Or switch the bot off for the whole clinic.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>24-hour timer</h3>
+                        <p>Instagram allows free-form replies within 24 hours of the patient’s last message. The inbox shows how much time is left.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Outcome tracking</h3>
+                        <p>Booked, showed up, no-show, unreachable. See which content actually brings in patients.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Doctor-approved info cards</h3>
+                        <p>Location, hours, booking process and treatment info. The bot answers only from these cards.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Many clinics, one account</h3>
+                        <p>Social media managers handling several doctors follow every account from the same inbox.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHO -->
+        <section class="section section-alt" id="who">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="kicker">Who it’s for</p>
+                    <h2>For teams that win patients on social media.</h2>
+                </div>
+                <div class="who">
+                    <article class="who-card">
+                        <h3>Doctors and clinics</h3>
+                        <p>Doctors whose personal brand is growing on social media, and health tourism clinics welcoming patients from abroad. No message goes unanswered, and your receptionist only deals with patients who are ready.</p>
+                    </article>
+                    <article class="who-card">
+                        <h3>Social media managers and agencies</h3>
+                        <p>Managing several doctors’ accounts? Show exactly how many patients your videos bring in. All your clients in one inbox.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- RULES -->
+        <section class="section" id="rules">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="kicker">The bot’s boundaries</p>
+                    <h2>What it says is clear. So is what it <span class="serif">won’t say.</span></h2>
+                    <p class="section-lead">The rules are set with Turkey’s healthcare advertising regulations and the KVKK (Turkey’s personal data protection law) in mind. They aren’t loosened clinic by clinic.</p>
+                </div>
+                <div class="rules">
+                    <div class="rule-col">
+                        <h3 class="rule-title rule-yes">The bot does</h3>
+                        <ul>
+                            <li>Say that it’s AI-powered</li>
+                            <li>Share information on location, opening hours and the booking process</li>
+                            <li>Share treatment information only from the doctor-approved card</li>
+                            <li>Flag questions that need a medical opinion as a doctor request, replying “Our doctor will assess this”</li>
+                        </ul>
+                    </div>
+                    <div class="rule-col">
+                        <h3 class="rule-title rule-no">The bot doesn’t</h3>
+                        <ul>
+                            <li>Diagnose or give medical advice</li>
+                            <li>Bring up prices, discounts or promotions on its own</li>
+                            <li>Close the sale: your team books the appointment</li>
+                            <li>Chat about anything outside the clinic</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="fine">Your data is stored on servers in Turkey.</p>
+            </div>
+        </section>
+
+        <!-- PRICING -->
+        <section class="section section-ink" id="pricing">
+            <div class="wrap price">
+                <div>
+                    <p class="kicker kicker-light">Pricing</p>
+                    <h2>A quote made for <span class="serif">your clinic.</span></h2>
+                    <p class="section-lead">Pricing depends on your message volume and the number of accounts you connect. We handle the setup and prepare your info cards together with you.</p>
+                </div>
+                <a href="#demo" class="btn btn-lime">Get a quote</a>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section" id="faq">
+            <div class="wrap faq-wrap">
+                <div class="section-head">
+                    <p class="kicker">Frequently asked questions</p>
+                    <h2>Good questions.</h2>
+                </div>
+                <div class="faq">
+<%- faq.each do |q, a| -%>
+                    <details>
+                        <summary><%= h q %></summary>
+                        <p><%= h a %></p>
+                    </details>
+<%- end -%>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEMO FORM -->
+        <section class="section section-alt" id="demo">
+            <div class="wrap demo">
+                <div class="demo-copy">
+                    <p class="kicker">Demo</p>
+                    <h2>Want to <span class="serif">see it</span> on your own account?</h2>
+                    <p class="section-lead">Leave your details and we’ll call you. Let’s talk through how it fits your clinic, or the accounts you manage.</p>
+                </div>
+
+                <form class="form" id="demo-form" data-lead-form data-form-type="asistan_demo" data-success="Thank you! We’ve received your request and will call you as soon as possible." novalidate>
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Full name</span>
+                            <input type="text" name="name" autocomplete="name" required maxlength="100">
+                        </label>
+                        <label class="field">
+                            <span>Phone</span>
+                            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="+44 7700 900123">
+                        </label>
+                    </div>
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Clinic or agency name</span>
+                            <input type="text" name="organization" autocomplete="organization" maxlength="120">
+                        </label>
+                        <label class="field">
+                            <span>Your role</span>
+                            <select name="role">
+                                <option value="Doctor">Doctor</option>
+                                <option value="Clinic manager">Clinic manager</option>
+                                <option value="Social media manager / agency">Social media manager / agency</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="field">
+                        <span>Instagram account <em>(optional)</em></span>
+                        <input type="text" name="instagram" maxlength="60" placeholder="@username">
+                    </label>
+                    <label class="field">
+                        <span>Tell us briefly <em>(optional)</em></span>
+                        <textarea name="message" rows="3" maxlength="1000" placeholder="E.g. I manage 3 doctors’ accounts and our ads bring in lots of messages."></textarea>
+                    </label>
+                    <label class="hp" aria-hidden="true">
+                        Leave this field empty
+                        <input type="text" name="website" tabindex="-1" autocomplete="off">
+                    </label>
+                    <label class="consent">
+                        <input type="checkbox" name="consent" required>
+                        <span>I agree that my details will be used only to contact me about the demo. <a href="/en/privacy/">Privacy notice</a></span>
+                    </label>
+                    <button type="submit" class="btn btn-ink btn-block" id="demo-submit"><span class="btn-label">Send demo request</span></button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- CROSS-SELL -->
+        <section class="cross">
+            <div class="wrap">
+                <a class="cross-card" href="/en/ai-visibility/#analysis">
+                    <span class="cross-kicker">Patients need to find you first</span>
+                    <span class="cross-title">Test your AI visibility for free <span aria-hidden="true">→</span></span>
+                </a>
+            </div>
+        </section>
