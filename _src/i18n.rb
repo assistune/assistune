@@ -66,7 +66,7 @@ STRINGS = {
     main_menu: 'Main menu',
     submenu: '%s submenu',
     menu_open: 'Open menu',
-    sales: 'Talk to sales',
+    sales: 'Contact sales',
     sales_path: '/en/book-a-call/',
     start: 'Get started',
     start_path: '/en/get-started/',
