@@ -7,6 +7,23 @@
         <a href="<%= t(:home) %>" class="brand" aria-label="<%= t(:home_label) %>">
             <img src="/logo.svg" alt="Assistune" width="99" height="36">
         </a>
+<%- if alt_path -%>
+        <div class="lang-menu" data-lang-menu>
+            <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list" aria-label="<%= t(:lang_group) %>: <%= en? ? 'English' : 'Türkçe' %>">
+                <span class="lang-code"><%= en? ? 'EN' : 'TR' %></span>
+                <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z" fill="currentColor"/></svg>
+            </button>
+            <ul class="lang-list" id="lang-list">
+<%- if en? -%>
+                <li><a href="<%= alt_path %>" hreflang="tr" lang="tr">Türkçe</a></li>
+                <li><span aria-current="true">English</span></li>
+<%- else -%>
+                <li><span aria-current="true">Türkçe</span></li>
+                <li><a href="<%= alt_path %>" hreflang="en" lang="en">English</a></li>
+<%- end -%>
+            </ul>
+        </div>
+<%- end -%>
         <nav class="menu" id="site-menu" aria-label="<%= t(:main_menu) %>">
             <ul class="menu-list">
 <%- menus.each do |m| -%>
@@ -33,17 +50,6 @@
             </ul>
         </nav>
         <div class="nav-actions">
-<%- if alt_path -%>
-            <div class="lang-switch" role="group" aria-label="<%= t(:lang_group) %>">
-<%- if en? -%>
-                <a href="<%= alt_path %>" hreflang="tr" lang="tr" title="Türkçe">TR</a>
-                <span aria-current="true">EN</span>
-<%- else -%>
-                <span aria-current="true">TR</span>
-                <a href="<%= alt_path %>" hreflang="en" lang="en" title="English">EN</a>
-<%- end -%>
-            </div>
-<%- end -%>
             <a href="https://panel.assistune.com" class="nav-login"><%= t(:login) %></a>
             <a href="<%= t(:start_path) %>" class="btn btn-ink btn-sm nav-cta"><%= t(:start) %> <span aria-hidden="true">→</span></a>
             <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="<%= t(:menu_open) %>">

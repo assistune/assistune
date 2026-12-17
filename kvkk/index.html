@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css?v=4a0eeb45">
+    <link rel="stylesheet" href="/style.css?v=516dcaa4">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://assistune.com/#organization","name":"Assistune","url":"https://assistune.com/","logo":"https://assistune.com/Logo.png","description":"Klinikler ve doktorlar için büyüme ekosistemi: yapay zekâda görünürlük, Instagram mesaj asistanı ve sağlık alanında deneyimli ajanslarla eşleştirme.","email":"info@assistune.com","contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"info@assistune.com","availableLanguage":["Turkish","English"]}}]}</script>
 </head>
 <body>
@@ -34,6 +34,16 @@
         <a href="/" class="brand" aria-label="Assistune ana sayfa">
             <img src="/logo.svg" alt="Assistune" width="99" height="36">
         </a>
+        <div class="lang-menu" data-lang-menu>
+            <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list" aria-label="Dil seçimi: Türkçe">
+                <span class="lang-code">TR</span>
+                <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z" fill="currentColor"/></svg>
+            </button>
+            <ul class="lang-list" id="lang-list">
+                <li><span aria-current="true">Türkçe</span></li>
+                <li><a href="/en/privacy/" hreflang="en" lang="en">English</a></li>
+            </ul>
+        </div>
         <nav class="menu" id="site-menu" aria-label="Ana menü">
             <ul class="menu-list">
                 <li class="menu-item" data-menu>
@@ -92,10 +102,6 @@
             </ul>
         </nav>
         <div class="nav-actions">
-            <div class="lang-switch" role="group" aria-label="Dil seçimi">
-                <span aria-current="true">TR</span>
-                <a href="/en/privacy/" hreflang="en" lang="en" title="English">EN</a>
-            </div>
             <a href="https://panel.assistune.com" class="nav-login">Giriş yap</a>
             <a href="/baslayalim/" class="btn btn-ink btn-sm nav-cta">Başlayalım <span aria-hidden="true">→</span></a>
             <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menüyü aç">
@@ -194,6 +200,6 @@
     </div>
 </footer>
 
-<script src="/script.js?v=4a0eeb45" defer></script>
+<script src="/script.js?v=516dcaa4" defer></script>
 </body>
 </html>

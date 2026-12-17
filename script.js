@@ -90,6 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initHeader();
     initMenus();
     initMobileMenu();
+    initLangMenu();
     initReveal();
     initServicePicker();
     document.querySelectorAll('[data-lead-form]').forEach(initLeadForm);
@@ -181,6 +182,26 @@ function initMenus() {
         }
     }, { passive: true });
     items.forEach((i) => i.addEventListener('mouseenter', () => { lastY = window.scrollY; }));
+}
+
+// Language menu next to the logo: click to open, closes on outside click or Escape.
+function initLangMenu() {
+    const root = document.querySelector('[data-lang-menu]');
+    if (!root) return;
+    const btn = root.querySelector('.lang-btn');
+    const setOpen = (open) => {
+        root.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+    };
+    btn.addEventListener('click', () => setOpen(!root.classList.contains('open')));
+    document.addEventListener('click', (e) => { if (!root.contains(e.target)) setOpen(false); });
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) setOpen(false); });
+    root.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && root.classList.contains('open')) {
+            setOpen(false);
+            btn.focus();
+        }
+    });
 }
 
 function initMobileMenu() {
@@ -660,6 +681,11 @@ function initChatLoop(root) {
         d.appendChild(document.createTextNode(text));
         return d;
     };
+    // The box is overflow: hidden; keep the newest message in view as the chat grows.
+    const add = (node) => {
+        body.appendChild(node);
+        body.scrollTo({ top: body.scrollHeight, behavior: 'smooth' });
+    };
 
     async function play(conv) {
         body.classList.add('is-leaving');
@@ -674,11 +700,11 @@ function initChatLoop(root) {
             } else {
                 const typing = el('cl-typing cl-in');
                 typing.innerHTML = '<i></i><i></i><i></i>';
-                body.appendChild(typing);
+                add(typing);
                 await wait(1200);
                 typing.remove();
             }
-            body.appendChild(bubble(who, text));
+            add(bubble(who, text));
             await wait(who === 'in' ? 600 : 900);
         }
         const result = el('cl-result cl-in');
@@ -686,7 +712,7 @@ function initChatLoop(root) {
         tag.className = 'tag ' + conv.tag[0];
         tag.textContent = conv.tag[1];
         result.appendChild(tag);
-        body.appendChild(result);
+        add(result);
         await wait(2300);
     }
 

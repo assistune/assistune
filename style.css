@@ -522,18 +522,30 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .nav-login:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .menu-login { display: block; margin-top: 16px; padding: 12px 0; text-align: center; font-size: 16px; color: var(--ink); text-underline-offset: 5px; }
 
-/* Language switch: TR · EN, the current one muted. */
-.lang-switch {
-    display: inline-flex; align-items: center; gap: 2px; margin-right: 8px;
-    font-size: 14px; font-weight: 300; letter-spacing: .02em;
+/* Language menu next to the logo: "TR ▾", opens a small list. */
+.lang-menu { position: relative; flex-shrink: 0; margin-left: -8px; }
+.lang-btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px;
+    background: none; border: 0; cursor: pointer; color: var(--ink);
+    font: inherit; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .04em;
 }
-.lang-switch a, .lang-switch span { display: inline-flex; align-items: center; padding: 6px 6px; }
-/* Current language: ink with a hairline under it. The other: muted until hovered. */
-.lang-switch span { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.lang-switch a { color: var(--ink-3); text-decoration: none; transition: color .15s ease; }
-.lang-switch a:hover { color: var(--ink); }
-.lang-switch a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.lang-switch > * + *::before { content: "/"; color: var(--rule); margin-right: 8px; text-decoration: none; display: inline-block; }
+.lang-code { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.lang-btn svg { transition: transform .25s var(--ease-out); }
+.lang-menu.open .lang-btn svg { transform: rotate(180deg); }
+.lang-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.lang-list {
+    position: absolute; top: calc(100% + 8px); left: 0; z-index: 60;
+    min-width: 150px; margin: 0; padding: 6px 0; list-style: none;
+    background: var(--surface); border: 1px solid var(--ink); box-shadow: var(--shadow);
+    opacity: 0; visibility: hidden; transform: translateY(4px);
+    transition: opacity .15s ease-in, transform .15s ease-in, visibility 0s linear .15s;
+}
+.lang-menu.open .lang-list { opacity: 1; visibility: visible; transform: none; transition: opacity .15s ease-out, transform .2s var(--ease-out), visibility 0s; }
+.lang-list a, .lang-list span { display: block; padding: 10px 16px; font-size: 15px; color: var(--ink); text-decoration: none; }
+.lang-list span { color: var(--ink-3); }
+.lang-list span::after { content: " ✓"; color: var(--ink); }
+.lang-list a:hover { background: var(--paper); }
+.lang-list a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 .footer-lang a { color: inherit; }
 
@@ -585,9 +597,6 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 @media (max-width: 420px) {
     .nav-actions .btn-sm { padding: 0 14px; }
     .nav-actions .btn-sm span { display: none; }
-    .lang-switch span { display: none; }
-    .lang-switch a { color: var(--ink); font-weight: 400; }
-    .lang-switch > * + *::before { display: none; }
     .brand img { height: 30px; }
 }
 
@@ -1197,18 +1206,21 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     border-radius: 999px; box-shadow: 0 6px 20px -10px rgba(38, 29, 40, .35);
     width: fit-content; margin-left: auto; margin-right: 70px;
-    position: relative; top: 70px; z-index: 1;
+    position: relative; top: var(--cl-over); z-index: 1;
 }
 .cl-ig {
     width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
     background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
 }
 .cl-lang { margin-left: 8px; font-family: var(--mono); font-size: 11px; font-weight: 500; padding: 3px 8px; border: 1px solid var(--rule); color: var(--ink-2); transition: opacity .3s ease; }
-.cl-body { height: 400px; overflow: hidden; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 9px; transition: opacity .45s ease; }
+/* Messages start right under the header; when a chat outgrows the box, script.js scrolls it so the newest stays visible. */
+.cl-body { height: 400px; overflow: hidden; padding: 16px; display: flex; flex-direction: column; justify-content: flex-start; gap: 9px; transition: opacity .45s ease; }
 .cl-body.is-leaving { opacity: 0; }
 /* Long chats scroll up under the header: fade the top edge instead of a hard cut. */
-.cl-body { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24px); mask-image: linear-gradient(to bottom, transparent 0, #000 24px); }
-.cl-body { padding: 16px 0 4px; }
+/* The header pill sits over the top of the box (top: --cl-over), so messages start below it. */
+.chat-loop { --cl-over: 70px; }
+.cl-body { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent calc(var(--cl-over) - 8px), #000 calc(var(--cl-over) + 12px)); mask-image: linear-gradient(to bottom, transparent 0, transparent calc(var(--cl-over) - 8px), #000 calc(var(--cl-over) + 12px)); }
+.cl-body { padding: calc(var(--cl-over) + 14px) 0 4px; }
 .cl-body .msg { font-size: 14px; max-width: 90%; box-shadow: 0 8px 22px -12px rgba(38, 29, 40, .45); }
 .cl-body .msg-in { background: rgba(255, 255, 255, .92); }
 .cl-result { margin-top: 4px; max-width: 100%; }
@@ -1235,7 +1247,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     .hero-shade { background: linear-gradient(180deg, rgba(247, 246, 243, .94) 0%, rgba(247, 246, 243, .8) 50%, rgba(247, 246, 243, .2) 100%); }
     .hero-full-copy, .chat-loop { grid-column: 1 / -1; }
     .chat-loop { width: 100%; justify-self: stretch; margin-bottom: 0; }
-    .cl-head { top: 40px; margin-right: 24px; }
+    .chat-loop { --cl-over: 40px; }
+    .cl-head { margin-right: 24px; }
     .chat-loop { margin-top: 32px; }
     .cl-body { height: 360px; }
 }

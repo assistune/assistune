@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css?v=4a0eeb45">
+    <link rel="stylesheet" href="/style.css?v=516dcaa4">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://assistune.com/#organization","name":"Assistune","url":"https://assistune.com/","logo":"https://assistune.com/Logo.png","description":"The growth ecosystem for clinics and doctors: visibility in AI answers, an Instagram message assistant, and matchmaking with agencies experienced in healthcare.","email":"info@assistune.com","contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"info@assistune.com","availableLanguage":["Turkish","English"]}},{"@type":"Service","name":"Agency matching","serviceType":"Matching clinics with social media agencies experienced in healthcare","provider":{"@id":"https://assistune.com/#organization"},"areaServed":"TR","url":"https://assistune.com/en/agencies/"}]}</script>
 </head>
 <body>
@@ -34,6 +34,16 @@
         <a href="/en/" class="brand" aria-label="Assistune home">
             <img src="/logo.svg" alt="Assistune" width="99" height="36">
         </a>
+        <div class="lang-menu" data-lang-menu>
+            <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list" aria-label="Language: English">
+                <span class="lang-code">EN</span>
+                <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z" fill="currentColor"/></svg>
+            </button>
+            <ul class="lang-list" id="lang-list">
+                <li><a href="/ajanslar/" hreflang="tr" lang="tr">Türkçe</a></li>
+                <li><span aria-current="true">English</span></li>
+            </ul>
+        </div>
         <nav class="menu" id="site-menu" aria-label="Main menu">
             <ul class="menu-list">
                 <li class="menu-item" data-menu>
@@ -92,10 +102,6 @@
             </ul>
         </nav>
         <div class="nav-actions">
-            <div class="lang-switch" role="group" aria-label="Language">
-                <a href="/ajanslar/" hreflang="tr" lang="tr" title="Türkçe">TR</a>
-                <span aria-current="true">EN</span>
-            </div>
             <a href="https://panel.assistune.com" class="nav-login">Log in</a>
             <a href="/en/get-started/" class="btn btn-ink btn-sm nav-cta">Get started <span aria-hidden="true">→</span></a>
             <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
@@ -215,6 +221,6 @@
     </div>
 </footer>
 
-<script src="/script.js?v=4a0eeb45" defer></script>
+<script src="/script.js?v=516dcaa4" defer></script>
 </body>
 </html>
