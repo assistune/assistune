@@ -28,6 +28,7 @@
 <%- end -%>
                 <li class="menu-item menu-item-cta">
                     <a class="btn btn-ghost btn-block" href="<%= t(:sales_path) %>"><%= t(:sales) %></a>
+                    <a class="menu-login" href="https://panel.assistune.com"><%= t(:login) %></a>
                 </li>
             </ul>
         </nav>
@@ -43,6 +44,7 @@
 <%- end -%>
             </div>
 <%- end -%>
+            <a href="https://panel.assistune.com" class="nav-login"><%= t(:login) %></a>
             <a href="<%= t(:sales_path) %>" class="btn btn-ghost btn-sm nav-sales"<%= ' aria-current="page"' if page['path'] == t(:sales_path) %>><%= t(:sales) %></a>
             <a href="<%= t(:start_path) %>" class="btn btn-ink btn-sm nav-cta"><%= t(:start) %> <span aria-hidden="true">→</span></a>
             <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="<%= t(:menu_open) %>">
