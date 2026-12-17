@@ -1190,7 +1190,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .hero-full .mark { color: var(--ink); }
 .hero-full .btn-ghost { background: rgba(247, 246, 243, .7); }
 
-.chat-loop { grid-column: 8 / -1; justify-self: end; width: min(100%, 350px); align-self: end; margin-bottom: -24px; }
+.chat-loop { grid-column: 8 / -1; justify-self: end; width: min(100%, 350px); align-self: end; margin-bottom: 56px; }
 .cl-card { background: transparent; }
 .cl-head {
     display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px;
