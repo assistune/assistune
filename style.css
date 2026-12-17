@@ -511,8 +511,6 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 
 .nav-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; flex-shrink: 0; }
 .nav-toggle { display: none; }
-.nav-sales { white-space: nowrap; border-color: var(--rule); }
-.nav-sales:hover { border-color: var(--ink); }
 .menu-item-cta { display: none; }
 /* Log in: quiet text link, not a third button. */
 .nav-login {
@@ -579,7 +577,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
     .menu-panel a:hover { background: transparent; box-shadow: inset 2px 0 0 var(--ink); }
 }
 @media (max-width: 640px) {
-    .nav-sales, .nav-login { display: none; }
+    .nav-login { display: none; }
     .menu-item-cta { display: block; border-bottom: 0; padding-top: 28px; }
 }
 @keyframes acc-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
@@ -617,6 +615,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
 }
 .link-arrow:hover { text-decoration-color: var(--ink-3); }
+.hero-sales { margin-top: 20px; }
 .prose a, .fine a, .consent a { text-decoration: underline; text-decoration-color: var(--ink-3); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .prose a:hover, .fine a:hover, .consent a:hover { text-decoration-color: var(--ink); background: var(--lime); }
 
