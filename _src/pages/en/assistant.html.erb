@@ -9,6 +9,11 @@ og_title: "Assistune Assistant: every message to your clinic, answered in the fi
 <%-
   faq = [
     ['Which channels does it work on?', 'Right now it works in Instagram Direct messages. WhatsApp support is planned for a later phase.'],
+    ['Do I have to give you my Instagram password?', 'No. We never ask for your password. You add your account through Instagram’s own connection screen by choosing “Connect Instagram”.'],
+    ['How long does setup take?', 'About 15 minutes. We connect your account, prepare your info cards with you and switch the assistant on.'],
+    ['Which languages does it reply in?', 'Whatever language the patient writes in: Turkish, English, German, Arabic, French, Chinese and more. No extra setup is needed for health tourism patients.'],
+    ['What if it’s asked something it doesn’t know?', 'It doesn’t make things up. Questions that aren’t covered by your info cards are left to your team.'],
+    ['Does it replace my receptionist?', 'No. The assistant makes first contact and sorts patients; your receptionist or team handles booking and the sale. Your receptionist spends time on ready patients instead of repeat questions.'],
     ['Will the bot quote prices to patients?', 'No. It never brings up prices, discounts or promotions on its own. Price questions are left to your team by default.'],
     ['What if a patient asks a medical question?', 'The bot doesn’t diagnose or give medical advice. Questions that need a medical opinion are flagged as a “doctor request” in the inbox, so the doctor only looks at those when they have a moment. Any other question that isn’t covered by an info card is left to your team.'],
     ['What happens if my receptionist jumps into the conversation?', 'As soon as your team takes over a conversation, the bot stops replying to that patient. You can hand the conversation back to the bot from the inbox at any time, or switch the bot off for the whole clinic.'],
@@ -40,59 +45,26 @@ og_title: "Assistune Assistant: every message to your clinic, answered in the fi
                     <p class="hero-note">The bot doesn’t close the sale. Your team does. The bot protects your time.</p>
                 </div>
 
-                <div class="hero-visual" aria-label="A sample Instagram conversation">
-                    <div class="dm">
-                        <div class="dm-head">
-                            <div class="avatar" aria-hidden="true">C</div>
-                            <div>
-                                <div class="dm-name">Your clinic’s account</div>
-                                <div class="dm-sub">Instagram · Direct</div>
-                            </div>
-                        </div>
-                        <div class="dm-body">
-                            <div class="msg msg-in">Hi, could I get some info about implants? I’d be coming from Germany.</div>
-                            <div class="msg msg-out">
-                                <span class="msg-tag">AI assistant</span>
-                                Hi! I’m the clinic’s AI assistant. I can tell you about the implant process. When are you thinking of coming?
-                            </div>
-                            <div class="msg msg-in">Within a month. Could you call me in the evening? +49 ··· ··· 42</div>
-                            <div class="msg msg-out">
-                                <span class="msg-tag">AI assistant</span>
-                                Of course. I’m passing your number to our team, and they’ll call you in the evening.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="handoff">
-                        <div class="handoff-top">
-                            <span class="handoff-label">Handed to front desk</span>
-                            <span class="tag tag-hot">Ready to book</span>
-                        </div>
-                        <p class="handoff-summary">Germany · dental implant · within 1 month · wants an evening call</p>
-                        <div class="chips">
-                            <span class="chip">Shared phone</span>
-                            <span class="chip">Asked for a call</span>
-                            <span class="chip">Within 1 month</span>
-                        </div>
-                    </div>
+                <div class="hero-visual hero-visual-panel">
+<%= partial('panel', view: 'chat', caption: nil) %>
                 </div>
             </div>
         </section>
 
-        <!-- PROBLEM -->
-        <section class="band">
+        <!-- SETUP -->
+        <section class="band" id="setup">
             <div class="wrap problem-grid">
                 <div class="problem-item">
-                    <div class="problem-num">50+</div>
-                    <p>Messages a single promoted video can bring in.</p>
+                    <div class="problem-num">15 <span class="serif">min</span></div>
+                    <p>Setup time. We connect your account, prepare your info cards with you and switch the assistant on.</p>
                 </div>
                 <div class="problem-item">
-                    <div class="problem-num">4 <span class="serif">questions</span></div>
-                    <p>Most messages ask the same things: location, opening hours, treatment info, how to book.</p>
+                    <div class="problem-num">No password</div>
+                    <p>We never ask for your Instagram password. You add your account through Instagram’s own connection screen.</p>
                 </div>
                 <div class="problem-item">
-                    <div class="problem-num">0 <span class="serif">min</span></div>
-                    <p>The time a doctor can spare for these messages. The load falls on the receptionist or the social media manager.</p>
+                    <div class="problem-num">Any <span class="serif">language</span></div>
+                    <p>Whatever language the patient writes in, the assistant replies in it. From Germany or the Gulf alike.</p>
                 </div>
             </div>
         </section>
@@ -102,26 +74,49 @@ og_title: "Assistune Assistant: every message to your clinic, answered in the fi
             <div class="wrap">
                 <div class="section-head">
                     <p class="kicker">How it works</p>
-                    <h2>The bot makes first contact. <span class="serif">Your team</span> closes.</h2>
+                    <h2>Assistune makes first contact and follows up; <span class="serif">you</span> close the deal.</h2>
                 </div>
-                <ol class="steps">
+                <ol class="steps steps-home">
                     <li class="step">
                         <span class="step-no">01</span>
+                        <div class="step-viz step-viz-1" aria-hidden="true">
+                            <div class="msg msg-in">Hi, could I get some info about implants?</div>
+                            <div class="msg msg-out"><span class="msg-tag">AI assistant</span>Hello! I’m the clinic’s AI assistant.</div>
+                        </div>
                         <h3>Greets</h3>
                         <p>Patients get a reply the moment they write. The bot says right away that the conversation is AI-powered.</p>
                     </li>
                     <li class="step">
                         <span class="step-no">02</span>
+                        <div class="step-viz step-viz-2" aria-hidden="true">
+                            <p class="viz-label">Info cards</p>
+                            <ul class="viz-list">
+                                <li><span>Location</span><span class="viz-ok">✓ Approved</span></li>
+                                <li><span>Opening hours</span><span class="viz-ok">✓ Approved</span></li>
+                                <li><span>Booking process</span><span class="viz-ok">✓ Approved</span></li>
+                                <li><span>Treatment info</span><span class="viz-ok">✓ Approved</span></li>
+                                <li class="viz-muted"><span>Prices</span><span>Left to your team</span></li>
+                            </ul>
+                        </div>
                         <h3>Informs</h3>
                         <p>For location, hours, booking process and treatments, it uses only the information on the info cards you’ve approved.</p>
                     </li>
                     <li class="step">
                         <span class="step-no">03</span>
+                        <div class="step-viz step-viz-3" aria-hidden="true">
+                            <div class="viz-tags"><span class="tag tag-hot">Ready to book</span><span class="tag tag-doctor">Doctor request</span><span class="tag tag-info">Just browsing</span></div>
+                            <div class="chips"><span class="chip">Shared phone</span><span class="chip">Within 1 month</span></div>
+                        </div>
                         <h3>Sorts</h3>
                         <p>Did they share a phone number? Ask about an appointment? When do they want to come in? It separates who really wants to book from who’s just looking.</p>
                     </li>
                     <li class="step">
                         <span class="step-no">04</span>
+                        <div class="step-viz step-viz-4" aria-hidden="true">
+                            <p class="viz-label">Handed to receptionist</p>
+                            <p class="viz-summary">Germany · implant · wants an evening call</p>
+                            <p class="viz-note">Your team took over · assistant is quiet</p>
+                        </div>
                         <h3>Hands off</h3>
                         <p>It passes ready patients to your front desk with a one-line summary. Once your team takes over, the bot goes quiet.</p>
                     </li>
@@ -164,6 +159,13 @@ og_title: "Assistune Assistant: every message to your clinic, answered in the fi
                 <div class="section-head">
                     <p class="kicker">Inbox</p>
                     <h2><span class="mark">One</span> inbox for your whole team.</h2>
+                </div>
+                <div class="panel-stage">
+<%= partial('panel', view: 'inbox', caption: 'Sample view from the panel. The patient wrote in Spanish; the assistant replied in Spanish, didn’t make anything up and handed the conversation to the team. Names and messages are examples.') %>
+                    <div class="panel-pair">
+<%= partial('panel', view: 'knowledge', caption: 'Knowledge: the bot uses nothing the doctor hasn’t approved.') %>
+<%= partial('panel', view: 'funnel', caption: 'Analytics: every step from the first message to the clinic visit. Sample data.') %>
+                    </div>
                 </div>
                 <div class="features">
                     <div class="feature">
@@ -252,7 +254,7 @@ og_title: "Assistune Assistant: every message to your clinic, answered in the fi
                 <div>
                     <p class="kicker kicker-light">Pricing</p>
                     <h2>A quote made for <span class="serif">your clinic.</span></h2>
-                    <p class="section-lead">Pricing depends on your message volume and the number of accounts you connect. We handle the setup and prepare your info cards together with you.</p>
+                    <p class="section-lead">Pricing depends on your message volume and the number of accounts you connect. We handle the setup and prepare your info cards together with you; it takes about 15 minutes.</p>
                 </div>
                 <a href="#demo" class="btn btn-lime">Get a quote</a>
             </div>
@@ -304,6 +306,7 @@ og_title: "Assistune Assistant: every message to your clinic, answered in the fi
                         <label class="field">
                             <span>Your role</span>
                             <select name="role">
+                                <option value="" disabled selected>Choose</option>
                                 <option value="Doctor">Doctor</option>
                                 <option value="Clinic manager">Clinic manager</option>
                                 <option value="Social media manager / agency">Social media manager / agency</option>

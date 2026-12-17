@@ -10,7 +10,10 @@
     'url' => abs('/'),
     'logo' => abs('/Logo.png'),
     'description' => t(:org_description),
+    'email' => CONTACT_EMAIL,
+    'contactPoint' => { '@type' => 'ContactPoint', 'contactType' => 'customer service', 'email' => CONTACT_EMAIL, 'availableLanguage' => %w[Turkish English] },
   }
+  org['sameAs'] = [LINKEDIN_URL] unless LINKEDIN_URL.empty?
   tr_path, en_path = en? ? [alt_path, page['path']] : [page['path'], alt_path]
 -%>
 <!DOCTYPE html>

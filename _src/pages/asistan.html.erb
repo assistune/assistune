@@ -9,6 +9,11 @@ og_title: "Assistune Asistan: Kliniğinize gelen her mesaja ilk dakikada cevap"
 <%-
   faq = [
     ['Hangi kanallarda çalışıyor?', 'Şu an Instagram Direct mesajlarında çalışıyor. WhatsApp desteği sonraki aşamada planlanıyor.'],
+    ['Instagram şifremi vermem gerekiyor mu?', "Hayır. Şifrenizi hiçbir şekilde istemeyiz. Hesabınızı Instagram’ın kendi bağlantı ekranından, “Instagram’ı bağla” diyerek eklersiniz."],
+    ['Kurulum ne kadar sürer?', 'Yaklaşık 15 dakika. Hesabınızı bağlarız, bilgi kartlarınızı birlikte hazırlar ve asistanı açarız.'],
+    ['Hangi dillerde cevap veriyor?', 'Hasta hangi dilde yazarsa o dilde cevap verir: Türkçe, İngilizce, Almanca, Arapça, Fransızca, Çince ve diğerleri. Sağlık turizmi hastaları için ayrı bir ayar gerekmez.'],
+    ['Bot bilmediği bir şey sorulursa ne yapar?', 'Uydurmaz. Bilgi kartlarınızda olmayan soruları ekibinize bırakır.'],
+    ['Sekreterimin yerini mi alıyor?', 'Hayır. Asistan ilk teması yapar ve hastayı ayırır; randevuyu ve satışı sekreteriniz ya da ekibiniz yapar. Sekreteriniz tekrar eden sorular yerine hazır hastalarla ilgilenir.'],
     ['Bot hastaya fiyat söyler mi?', 'Hayır, kendiliğinden fiyat, indirim ya da kampanya bilgisi vermez. Fiyat soruları varsayılan olarak ekibinize bırakılır.'],
     ['Hasta tıbbi bir soru sorarsa ne olur?', 'Bot teşhis koymaz ve tavsiye vermez. Tıbbi değerlendirme gerektiren sorular panelde “doktor talebi” olarak işaretlenir. Doktor müsait olduğunda sadece bunlara bakar. Bilgi kartında olmayan diğer sorular ekibinize bırakılır.'],
     ['Sekreterim konuşmaya girerse bot ne yapar?', 'Konuşmayı ekibiniz devraldığında bot o hastaya yanıt vermeyi bırakır. Panelden konuşmayı istediğiniz zaman bota geri verebilir ya da botu tüm klinik için kapatabilirsiniz.'],
@@ -40,59 +45,26 @@ og_title: "Assistune Asistan: Kliniğinize gelen her mesaja ilk dakikada cevap"
                     <p class="hero-note">Bot satışı kapatmaz. Satışı ekibiniz yapar, bot zamanınızı korur.</p>
                 </div>
 
-                <div class="hero-visual" aria-label="Örnek bir Instagram konuşması">
-                    <div class="dm">
-                        <div class="dm-head">
-                            <div class="avatar" aria-hidden="true">K</div>
-                            <div>
-                                <div class="dm-name">Klinik hesabınız</div>
-                                <div class="dm-sub">Instagram · Direct</div>
-                            </div>
-                        </div>
-                        <div class="dm-body">
-                            <div class="msg msg-in">Merhaba, implant için bilgi alabilir miyim? Almanya'dan geleceğim.</div>
-                            <div class="msg msg-out">
-                                <span class="msg-tag">AI asistan</span>
-                                Merhaba! Ben kliniğin yapay zekâ asistanıyım. İmplant süreci hakkında bilgi verebilirim. Ne zaman gelmeyi düşünüyorsunuz?
-                            </div>
-                            <div class="msg msg-in">1 ay içinde. Akşam arayabilir misiniz? +49 ··· ··· 42</div>
-                            <div class="msg msg-out">
-                                <span class="msg-tag">AI asistan</span>
-                                Tabii. Numaranızı ekibimize iletiyorum, sizi akşam saatlerinde arayacaklar.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="handoff">
-                        <div class="handoff-top">
-                            <span class="handoff-label">Sekretere devredildi</span>
-                            <span class="tag tag-hot">Sıcak hasta</span>
-                        </div>
-                        <p class="handoff-summary">Almanya · diş implantı · 1 ay içinde · akşam aranmak istiyor</p>
-                        <div class="chips">
-                            <span class="chip">Telefon verdi</span>
-                            <span class="chip">Aranmak istedi</span>
-                            <span class="chip">1 ay içinde</span>
-                        </div>
-                    </div>
+                <div class="hero-visual hero-visual-panel">
+<%= partial('panel', view: 'chat', caption: nil) %>
                 </div>
             </div>
         </section>
 
-        <!-- PROBLEM -->
-        <section class="band">
+        <!-- KURULUM -->
+        <section class="band" id="kurulum">
             <div class="wrap problem-grid">
                 <div class="problem-item">
-                    <div class="problem-num">50+</div>
-                    <p>Reklamlı tek bir videoya gelebilecek mesaj sayısı.</p>
+                    <div class="problem-num">15 <span class="serif">dk</span></div>
+                    <p>Kurulum süresi. Hesabınızı bağlar, bilgi kartlarınızı birlikte hazırlar ve asistanı açarız.</p>
                 </div>
                 <div class="problem-item">
-                    <div class="problem-num">4 <span class="serif">soru</span></div>
-                    <p>Mesajların çoğu aynı: konum, çalışma saatleri, tedavi bilgisi, randevu nasıl alınır.</p>
+                    <div class="problem-num">Şifresiz</div>
+                    <p>Instagram şifrenizi istemeyiz. Hesabınızı Instagram’ın kendi bağlantı ekranından eklersiniz.</p>
                 </div>
                 <div class="problem-item">
-                    <div class="problem-num">0 <span class="serif">dk</span></div>
-                    <p>Doktorun bu mesajlara ayırabildiği zaman. Yük sekretere ya da sosyal medya yöneticisine kalıyor.</p>
+                    <div class="problem-num">Her <span class="serif">dil</span></div>
+                    <p>Hasta hangi dilde yazarsa o dilde cevap verir. Almanya’dan da Körfez’den de yazsa.</p>
                 </div>
             </div>
         </section>
@@ -102,26 +74,49 @@ og_title: "Assistune Asistan: Kliniğinize gelen her mesaja ilk dakikada cevap"
             <div class="wrap">
                 <div class="section-head">
                     <p class="kicker">Nasıl çalışır</p>
-                    <h2>İlk teması bot yapar, satışı <span class="serif">ekibiniz</span> kapatır.</h2>
+                    <h2>İlk teması Assistune yapar, takip eder; son noktayı <span class="serif">siz</span> koyarsınız.</h2>
                 </div>
-                <ol class="steps">
+                <ol class="steps steps-home">
                     <li class="step">
                         <span class="step-no">01</span>
+                        <div class="step-viz step-viz-1" aria-hidden="true">
+                            <div class="msg msg-in">Merhaba, implant için bilgi alabilir miyim?</div>
+                            <div class="msg msg-out"><span class="msg-tag">AI asistan</span>Merhaba! Ben kliniğin yapay zekâ asistanıyım.</div>
+                        </div>
                         <h3>Karşılar</h3>
                         <p>Hasta yazdığı anda yanıt alır. Bot, konuşmanın yapay zekâ destekli olduğunu en baştan söyler.</p>
                     </li>
                     <li class="step">
                         <span class="step-no">02</span>
+                        <div class="step-viz step-viz-2" aria-hidden="true">
+                            <p class="viz-label">Bilgi kartları</p>
+                            <ul class="viz-list">
+                                <li><span>Konum</span><span class="viz-ok">✓ Onaylı</span></li>
+                                <li><span>Çalışma saatleri</span><span class="viz-ok">✓ Onaylı</span></li>
+                                <li><span>Randevu süreci</span><span class="viz-ok">✓ Onaylı</span></li>
+                                <li><span>Tedavi bilgisi</span><span class="viz-ok">✓ Onaylı</span></li>
+                                <li class="viz-muted"><span>Fiyat</span><span>Ekibe bırakılır</span></li>
+                            </ul>
+                        </div>
                         <h3>Bilgi verir</h3>
                         <p>Konum, saatler, randevu süreci ve tedaviler hakkında yalnızca sizin onayladığınız bilgi kartlarındaki bilgiyi kullanır.</p>
                     </li>
                     <li class="step">
                         <span class="step-no">03</span>
+                        <div class="step-viz step-viz-3" aria-hidden="true">
+                            <div class="viz-tags"><span class="tag tag-hot">Sıcak hasta</span><span class="tag tag-doctor">Doktor talebi</span><span class="tag tag-info">Bilgi alıyor</span></div>
+                            <div class="chips"><span class="chip">Telefon verdi</span><span class="chip">1 ay içinde</span></div>
+                        </div>
                         <h3>Ayırır</h3>
                         <p>Telefon paylaştı mı, randevu sordu mu, ne zaman gelmek istiyor? Kimin gerçekten randevu istediğini, kimin sadece bilgi aldığını ayırır.</p>
                     </li>
                     <li class="step">
                         <span class="step-no">04</span>
+                        <div class="step-viz step-viz-4" aria-hidden="true">
+                            <p class="viz-label">Sekretere devredildi</p>
+                            <p class="viz-summary">Almanya · implant · akşam aranmak istiyor</p>
+                            <p class="viz-note">Ekibiniz devraldı · asistan sustu</p>
+                        </div>
                         <h3>Devreder</h3>
                         <p>Hazır olan hastayı tek satırlık bir özetle sekreterinize iletir. Konuşmayı ekibiniz devralınca bot susar.</p>
                     </li>
@@ -164,6 +159,13 @@ og_title: "Assistune Asistan: Kliniğinize gelen her mesaja ilk dakikada cevap"
                 <div class="section-head">
                     <p class="kicker">Panel</p>
                     <h2>Ekibiniz için <span class="mark">tek bir</span> gelen kutusu.</h2>
+                </div>
+                <div class="panel-stage">
+<%= partial('panel', view: 'inbox', caption: 'Panelden örnek görünüm. Hasta İspanyolca yazdı; asistan İspanyolca cevap verdi, bilmediği konuda uydurmadı ve konuşmayı ekibe devretti. İsimler ve mesajlar örnektir.') %>
+                    <div class="panel-pair">
+<%= partial('panel', view: 'knowledge', caption: 'Bilgi Deposu: doktor onaylamadan bot hiçbir bilgiyi kullanmaz.') %>
+<%= partial('panel', view: 'funnel', caption: 'Analizler: ilk mesajdan kliniğe gelişe kadar her adım. Örnek veriler.') %>
+                    </div>
                 </div>
                 <div class="features">
                     <div class="feature">
@@ -252,7 +254,7 @@ og_title: "Assistune Asistan: Kliniğinize gelen her mesaja ilk dakikada cevap"
                 <div>
                     <p class="kicker kicker-light">Fiyatlandırma</p>
                     <h2>Kliniğinize özel <span class="serif">teklif.</span></h2>
-                    <p class="section-lead">Fiyat, gelen mesaj hacmine ve bağlanacak hesap sayısına göre belirlenir. Kurulumu ve bilgi kartlarının hazırlanmasını birlikte yaparız.</p>
+                    <p class="section-lead">Fiyat, gelen mesaj hacmine ve bağlanacak hesap sayısına göre belirlenir. Kurulumu ve bilgi kartlarının hazırlanmasını birlikte yaparız; yaklaşık 15 dakika sürer.</p>
                 </div>
                 <a href="#demo" class="btn btn-lime">Teklif alın</a>
             </div>
@@ -322,6 +324,7 @@ og_title: "Assistune Asistan: Kliniğinize gelen her mesaja ilk dakikada cevap"
                         <label class="field">
                             <span>Rolünüz</span>
                             <select name="role">
+                                <option value="" disabled selected>Seçin</option>
                                 <option value="Doktor">Doktor</option>
                                 <option value="Klinik yöneticisi">Klinik yöneticisi</option>
                                 <option value="Sosyal medya yöneticisi / ajans">Sosyal medya yöneticisi / ajans</option>

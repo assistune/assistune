@@ -18,7 +18,7 @@ STRINGS = {
     main_menu: 'Ana menü',
     submenu: '%s alt menüsü',
     menu_open: 'Menüyü aç',
-    sales: 'Satış ekibiyle görüşün',
+    sales: 'Ekibimizle görüşün',
     sales_path: '/satis-gorusmesi/',
     start: 'Başlayalım',
     start_path: '/baslayalim/',
@@ -66,7 +66,7 @@ STRINGS = {
     main_menu: 'Main menu',
     submenu: '%s submenu',
     menu_open: 'Open menu',
-    sales: 'Contact sales',
+    sales: 'Talk to our team',
     sales_path: '/en/book-a-call/',
     start: 'Get started',
     start_path: '/en/get-started/',
@@ -113,7 +113,8 @@ MENUS = {
       ['Panel', '/asistan/#panel', 'Tüm konuşmalar tek gelen kutusunda.'],
       ['Kimler için', '/asistan/#kimler', 'Klinikler, doktorlar, sosyal medya yöneticileri.'],
       ['SSS', '/asistan/#sss', 'Kanallar, sınırlar, veriler.'],
-      ['Demo al', '/asistan/#demo', 'Kendi hesabınızda görün.'],
+      ['Kurulum', '/asistan/#kurulum', '15 dakika, şifre gerekmez, her dilde cevap.'],
+      ['Demo talep edin', '/asistan/#demo', 'Kendi hesabınızda görün.'],
     ] },
     { id: 'ai', label: 'Yapay Zekada Öne Çıkarma', href: '/yapay-zekada-one-cikarma/', items: [
       ['Neden önemli', '/yapay-zekada-one-cikarma/#neden', 'Hastalar artık yapay zekâya soruyor.'],
@@ -121,11 +122,9 @@ MENUS = {
       ['Rehber yazılar', '/blog/', 'Site, Google profili, yorumlar, tutarlılık.'],
       ['Ücretsiz analiz', '/yapay-zekada-one-cikarma/#analiz', 'Kliniğinizi yapay zekâ araçlarında test edelim.'],
     ] },
-    { id: 'ajans', label: 'Ajanslar', href: '/ajanslar/', items: [
-      ['Neden doğru ajans?', '/ajanslar/#neden', 'Yanlış ajansın bedeli.'],
-      ['Nasıl eşleştiriyoruz', '/ajanslar/#surec', 'Dinliyor, eliyor, buluşturuyoruz.'],
-      ['Yeni açılan klinikler', '/ajanslar/#yeni-klinik', 'Doğru temelden başlayın.'],
-      ['Ajans önerisi al', '/ajanslar/#form', 'Size uygun ajansları belirleyelim.'],
+    { id: 'ajans', label: 'Ajans Bul', href: '/ajanslar/', items: [
+      ['Nasıl ilerliyoruz', '/ajanslar/', 'Dinliyor, seçiyor, tanıştırıyoruz.'],
+      ['Ajans önerisi al', '/ajanslar/#form', 'Neye ihtiyacınız olduğunu birlikte bulalım.'],
     ] },
   ],
   'en' => [
@@ -135,7 +134,8 @@ MENUS = {
       ['Inbox', '/en/assistant/#panel', 'Every conversation in one shared inbox.'],
       ['Who it’s for', '/en/assistant/#who', 'Clinics, doctors, social media managers.'],
       ['FAQ', '/en/assistant/#faq', 'Channels, limits, data.'],
-      ['Get a demo', '/en/assistant/#demo', 'See it on your own account.'],
+      ['Setup', '/en/assistant/#setup', '15 minutes, no password, replies in any language.'],
+      ['Request a demo', '/en/assistant/#demo', 'See it on your own account.'],
     ] },
     { id: 'ai', label: 'AI Visibility', href: '/en/ai-visibility/', items: [
       ['Why it matters', '/en/ai-visibility/#why', 'Patients are asking AI now.'],
@@ -143,23 +143,25 @@ MENUS = {
       ['Guides', '/en/blog/', 'Website, Google profile, reviews, consistency.'],
       ['Free analysis', '/en/ai-visibility/#analysis', 'Let’s test your clinic across AI tools.'],
     ] },
-    { id: 'ajans', label: 'Agencies', href: '/en/agencies/', items: [
-      ['Why the right agency?', '/en/agencies/#why', 'The cost of the wrong one.'],
-      ['How we match', '/en/agencies/#process', 'We listen, we vet, we introduce.'],
-      ['New clinics', '/en/agencies/#new-clinic', 'Start on the right foundation.'],
-      ['Get agency picks', '/en/agencies/#form', 'We’ll shortlist the right agencies for you.'],
+    { id: 'ajans', label: 'Find an Agency', href: '/en/agencies/', items: [
+      ['How it works', '/en/agencies/', 'We listen, we select, we introduce.'],
+      ['Get an agency pick', '/en/agencies/#form', 'Let’s work out what you need together.'],
     ] },
   ],
 }.freeze
 
+# İletişim. LINKEDIN_URL boşsa LinkedIn bağlantısı ve sameAs eklenmez.
+CONTACT_EMAIL = 'info@assistune.com'
+LINKEDIN_URL = ''
+
 FOOTER_LINKS = {
   'tr' => {
-    services: [['Asistan', '/asistan/'], ['Yapay Zekada Öne Çıkarma', '/yapay-zekada-one-cikarma/'], ['Ajanslar', '/ajanslar/']],
+    services: [['Asistan', '/asistan/'], ['Yapay Zekada Öne Çıkarma', '/yapay-zekada-one-cikarma/'], ['Ajans Bul', '/ajanslar/']],
     resources: [['Blog', '/blog/'], ['SSS', '/asistan/#sss']],
     company: [['Başlayalım', '/baslayalim/'], ['Ekibimizle görüşün', '/satis-gorusmesi/'], ['KVKK', '/kvkk/']],
   },
   'en' => {
-    services: [['Assistant', '/en/assistant/'], ['AI Visibility', '/en/ai-visibility/'], ['Agencies', '/en/agencies/']],
+    services: [['Assistant', '/en/assistant/'], ['AI Visibility', '/en/ai-visibility/'], ['Find an Agency', '/en/agencies/']],
     resources: [['Blog', '/en/blog/'], ['FAQ', '/en/assistant/#faq']],
     company: [['Get started', '/en/get-started/'], ['Talk to our team', '/en/book-a-call/'], ['Privacy (KVKK)', '/en/privacy/']],
   },

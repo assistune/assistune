@@ -94,6 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initServicePicker();
     document.querySelectorAll('[data-lead-form]').forEach(initLeadForm);
     document.querySelectorAll('[data-booking]').forEach(initBooking);
+    document.querySelectorAll('[data-chat-loop]').forEach(initChatLoop);
 });
 
 // Deep links like /asistan/#demo: make sure we land on the section even if
@@ -623,4 +624,79 @@ function initBooking(root) {
 
     renderDays();
     loadBooked();
+}
+
+/* ------------------------------------------------------------- chat loop */
+// Home hero: sample Instagram conversations that play one after another, forever.
+// The first conversation is rendered in the HTML, so without JS (or with reduced
+// motion) a single static conversation is shown.
+function initChatLoop(root) {
+    const dataEl = root.querySelector('[data-cl-data]');
+    const body = root.querySelector('[data-cl-body]');
+    const langEl = root.querySelector('[data-cl-lang]');
+    if (!dataEl || !body) return;
+    let convs;
+    try { convs = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    if (!convs.length || reduceMotion.matches) return;
+
+    const aiLabel = LANG === 'en' ? 'AI assistant' : 'AI asistan';
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const whileHidden = async () => { while (document.hidden) await wait(400); };
+    const el = (cls, text) => {
+        const d = document.createElement('div');
+        d.className = cls;
+        if (text != null) d.textContent = text;
+        return d;
+    };
+
+    const bubble = (who, text) => {
+        const d = el('msg ' + (who === 'in' ? 'msg-in' : 'msg-out') + ' cl-in');
+        if (who !== 'in') {
+            const tag = document.createElement('span');
+            tag.className = 'msg-tag';
+            tag.textContent = aiLabel;
+            d.appendChild(tag);
+        }
+        d.appendChild(document.createTextNode(text));
+        return d;
+    };
+
+    async function play(conv) {
+        body.classList.add('is-leaving');
+        await wait(450);
+        body.replaceChildren();
+        body.classList.remove('is-leaving');
+        if (langEl) langEl.textContent = conv.lang;
+        for (const [who, text] of conv.msgs) {
+            await whileHidden();
+            if (who === 'in') {
+                await wait(500);
+            } else {
+                const typing = el('cl-typing cl-in');
+                typing.innerHTML = '<i></i><i></i><i></i>';
+                body.appendChild(typing);
+                await wait(1200);
+                typing.remove();
+            }
+            body.appendChild(bubble(who, text));
+            await wait(who === 'in' ? 600 : 900);
+        }
+        const result = el('cl-result cl-in');
+        const tag = document.createElement('span');
+        tag.className = 'tag ' + conv.tag[0];
+        tag.textContent = conv.tag[1];
+        result.appendChild(tag);
+        body.appendChild(result);
+        await wait(2300);
+    }
+
+    (async () => {
+        let i = 0;
+        await wait(2000);
+        for (;;) {
+            await whileHidden();
+            i = (i + 1) % convs.length;
+            await play(convs[i]);
+        }
+    })();
 }

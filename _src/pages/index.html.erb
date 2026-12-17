@@ -1,9 +1,9 @@
 ---
-title: "Assistune | Klinikler ve doktorlar için büyüme ekosistemi"
-description: "Hastalar sizi yapay zekâda bulsun, Instagram mesajlarına ilk dakikada cevap verilsin, sosyal medyanız sağlık mevzuatını bilen ajanslarla büyüsün. Hepsi tek yerden."
+title: "Assistune | Doktor ve klinikler için Instagram asistanı"
+description: "Assistune, kliniğinizin Instagram mesajlarına ilk dakikada cevap verir, randevuya hazır hastayı ayırıp sekreterinize devreder. Ayrıca yapay zekâda görünürlük ve sağlık mevzuatını bilen ajanslarla eşleştirme."
 path: "/"
 alt: "/en/"
-og_title: "Kliniğinizi stressiz büyütün | Assistune"
+og_title: "Her hastaya ilk dakikada cevap | Assistune"
 legacy_hash_redirect: true
 schema:
   - "@type": "WebSite"
@@ -14,35 +14,135 @@ schema:
     publisher:
       "@id": "https://assistune.com/#organization"
 ---
-        <!-- HERO -->
-        <section class="hero hero-home">
-            <div class="wrap">
-                <p class="hero-home-head"><span>Klinikler ve doktorlar için büyüme ekosistemi</span><span>Asistan · Yapay Zekada Öne Çıkarma · Ajanslar</span></p>
-                <h1>
-                    <span class="serif">Kliniğinizi</span>
-                    <span>stressiz</span>
-                    <span class="inverse">büyütün.</span>
-                </h1>
-                <div class="hero-home-grid">
-                    <div class="hero-home-copy">
-                        <p class="lead">Hastalar sizi yapay zekâda bulsun, <span class="mark">mesajlarına ilk dakikada cevap verilsin</span>, sosyal medyanız mevzuatı bilen ellerde büyüsün. Hepsi tek yerden.</p>
-                        <div class="hero-actions">
-                            <a href="/baslayalim/" class="btn btn-ink">Başlayalım <span aria-hidden="true">→</span></a>
+        <!-- HERO: full-bleed photo, copy on the left, looping sample chats on the right -->
+        <section class="hero hero-full">
+            <picture class="hero-bg">
+                <source srcset="/images/hero.webp" type="image/webp">
+                <img src="/images/hero.jpg" alt="Koltuğunda gözleri kapalı, rahat bir şekilde dinlenen beyaz önlüklü bir hekim" width="2000" height="1043" fetchpriority="high" decoding="async">
+            </picture>
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="wrap hero-full-grid">
+                <div class="hero-full-copy">
+                    <p class="hero-home-head"><span>Doktor ve klinikler için Instagram asistanı</span><span>Asistan · Yapay Zekada Öne Çıkarma · Ajans Bul</span></p>
+                    <h1>
+                        <span class="serif">Her hastaya</span>
+                        <span>ilk dakikada</span>
+                        <span class="inverse">cevap.</span>
+                    </h1>
+                    <p class="lead">Assistune, kliniğinize <span class="mark">Instagram’dan yazan her hastayı</span> yapay zekâ destekli bir asistanla karşılar, randevuya hazır olanı ayırır ve sekreterinize devreder. Teşhis koymaz, fiyat söylemez; satışı ekibiniz yapar.</p>
+                    <div class="hero-actions">
+                        <a href="/asistan/#demo" class="btn btn-ink">Demo talep edin <span aria-hidden="true">→</span></a>
+                        <a href="#asistan-tanitim" class="btn btn-ghost">Nasıl çalışır?</a>
+                    </div>
+                </div>
+                <div class="chat-loop" data-chat-loop aria-label="Örnek Instagram konuşmaları">
+                    <div class="cl-card" aria-hidden="true">
+                        <div class="cl-head">
+                            <span class="cl-ig" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></span>
+                            <div>
+                                <div class="dm-name">Klinik hesabınız</div>
+                                <div class="dm-sub">Instagram · Direct</div>
+                            </div>
+                            <span class="cl-lang" data-cl-lang>TR</span>
+                        </div>
+                        <div class="cl-body" data-cl-body>
+                            <div class="msg msg-in">Merhaba, adresiniz nedir?</div>
+                            <div class="msg msg-out"><span class="msg-tag">AI asistan</span>Merhaba! Ben kliniğin yapay zekâ asistanıyım. Adresimiz Teşvikiye Mah. Klinik Sk. No: 12, Şişli / İstanbul. Hafta içi 09:00–18:00 açığız.</div>
+                            <div class="cl-result"><span class="tag tag-info">Bilgi alıyor</span></div>
                         </div>
                     </div>
-                    <!-- Fotoğraf: images/hero.webp (+ hero.jpg yedeği). Ana konu sağ tarafta olmalı. -->
-                    <picture class="hero-photo">
-                        <source srcset="/images/hero.webp" type="image/webp">
-                        <img src="/images/hero.jpg" alt="Koltuğunda gözleri kapalı, rahat bir şekilde dinlenen beyaz önlüklü bir hekim" width="2000" height="1043" fetchpriority="high" decoding="async">
-                    </picture>
+                    <script type="application/json" data-cl-data>[{"lang":"TR","msgs":[["in","Merhaba, adresiniz nedir?"],["out","Merhaba! Ben kliniğin yapay zekâ asistanıyım. Adresimiz Teşvikiye Mah. Klinik Sk. No: 12, Şişli / İstanbul. Hafta içi 09:00–18:00 açığız."]],"tag":["tag-info","Bilgi alıyor"]},{"lang":"TR","msgs":[["in","Bel fıtığım var, ozon tedavisi bana iyi gelir mi?"],["out","Bu konuyu doktorumuzun değerlendirmesi gerekiyor. Sorunuzu şimdi doktorumuza iletiyorum, kısa süre içinde size dönüş sağlanacak."]],"tag":["tag-doctor","Doktor talebi · doktora iletildi"]},{"lang":"EN","msgs":[["in","Hi! Do you speak English? I’m flying in from London for a hair transplant."],["out","Hello! I’m the clinic’s AI assistant, and yes, I can help in English. When are you planning to come?"]],"tag":["tag-hot","Sıcak hasta · İngilizce"]},{"lang":"TR","msgs":[["in","Cumartesi randevu alabilir miyim?"],["out","Cumartesi 10:00–14:00 arası açığız. Numaranızı bırakır mısınız? Ekibimiz sizi arasın."],["in","0532 ··· ·· 47"],["out","Teşekkürler, ekibimize iletiyorum."]],"tag":["tag-hot","Sıcak hasta · sekretere iletildi"]},{"lang":"中文","msgs":[["in","你好！请问诊所的地址在哪里？"],["out","您好！我是诊所的AI助手。我们的地址是伊斯坦布尔希什利区 Klinik 街 12 号，工作日 09:00–18:00 营业。"]],"tag":["tag-info","Bilgi alıyor · Çince"]},{"lang":"TR","msgs":[["in","Dolgu fiyatı ne kadar?"],["out","Fiyat, muayenede ihtiyacınıza göre belirlenir. Numaranızı bırakırsanız ekibimiz sizi arayıp bilgi versin."]],"tag":["tag-info","Bilgi alıyor · fiyat ekibe bırakıldı"]}]</script>
+                </div>
+            </div>
+        </section>
+
+        <section class="proof-band">
+            <div class="wrap">
+                <ul class="proof" aria-label="Kurulum ve güvenlik">
+                    <li><strong>Resmi bağlantı</strong><span>Instagram’ın kendi bağlantı ekranıyla eklenir.</span></li>
+                    <li><strong>Şifresiz</strong><span>Instagram şifrenizi hiçbir şekilde istemeyiz.</span></li>
+                    <li><strong>15 dk</strong><span>Kurulum süresi. Bilgi kartlarınızı birlikte hazırlarız.</span></li>
+                    <li><strong>Her dil</strong><span>Hasta hangi dilde yazarsa o dilde cevap verir.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ASİSTAN -->
+        <section class="section" id="asistan-tanitim">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <p class="kicker">Nasıl çalışır</p>
+                    <h2>İlk teması Assistune yapar, takip eder; son noktayı <span class="serif">siz</span> koyarsınız.</h2>
+                </div>
+
+                <ol class="steps steps-home">
+                    <li class="step reveal">
+                        <span class="step-no">01</span>
+                        <div class="step-viz step-viz-1" aria-hidden="true">
+                            <div class="msg msg-in">Merhaba, implant için bilgi alabilir miyim?</div>
+                            <div class="msg msg-out"><span class="msg-tag">AI asistan</span>Merhaba! Ben kliniğin yapay zekâ asistanıyım.</div>
+                        </div>
+                        <h3>Karşılar</h3>
+                        <p>Hasta yazdığı anda yanıt alır. Asistan, yapay zekâ destekli olduğunu en baştan söyler.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step-no">02</span>
+                        <div class="step-viz step-viz-2" aria-hidden="true">
+                            <p class="viz-label">Bilgi kartları</p>
+                            <ul class="viz-list">
+                                <li><span>Konum</span><span class="viz-ok">✓ Onaylı</span></li>
+                                <li><span>Çalışma saatleri</span><span class="viz-ok">✓ Onaylı</span></li>
+                                <li><span>Randevu süreci</span><span class="viz-ok">✓ Onaylı</span></li>
+                                <li><span>Tedavi bilgisi</span><span class="viz-ok">✓ Onaylı</span></li>
+                                <li class="viz-muted"><span>Fiyat</span><span>Ekibe bırakılır</span></li>
+                            </ul>
+                        </div>
+                        <h3>Bilgi verir</h3>
+                        <p>Konum, saatler, randevu süreci ve tedaviler hakkında yalnızca onaylı bilgi kartlarınızı kullanır.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step-no">03</span>
+                        <div class="step-viz step-viz-3" aria-hidden="true">
+                            <div class="viz-tags"><span class="tag tag-hot">Sıcak hasta</span><span class="tag tag-doctor">Doktor talebi</span><span class="tag tag-info">Bilgi alıyor</span></div>
+                            <div class="chips"><span class="chip">Telefon verdi</span><span class="chip">1 ay içinde</span></div>
+                        </div>
+                        <h3>Ayırır</h3>
+                        <p>Telefon verdi mi, randevu sordu mu, ne zaman gelmek istiyor? Kimin hazır olduğunu görürsünüz.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step-no">04</span>
+                        <div class="step-viz step-viz-4" aria-hidden="true">
+                            <p class="viz-label">Sekretere devredildi</p>
+                            <p class="viz-summary">Almanya · implant · akşam aranmak istiyor</p>
+                            <p class="viz-note">Ekibiniz devraldı · asistan sustu</p>
+                        </div>
+                        <h3>Devreder</h3>
+                        <p>Hazır hastayı sekreterinize iletir. Ekibiniz konuşmayı devralınca asistan susar.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- PANEL -->
+        <section class="section section-alt" id="panel-onizleme">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <p class="kicker">Panel</p>
+                    <h2>Ekibiniz her konuşmayı <span class="serif">tek ekranda</span> görür.</h2>
+                    <p class="section-lead">Hangi hasta sıcak, kim doktora soru sordu, kime dönülmesi gerekiyor: hepsi gelen kutusunda etiketli durur.</p>
+                </div>
+<%= partial('panel', view: 'inbox', caption: 'Panelden örnek görünüm. Hasta İspanyolca yazdı; asistan İspanyolca cevap verdi, bilmediği konuda uydurmadı ve konuşmayı ekibe devretti. İsimler ve mesajlar örnektir.') %>
+                <div class="hero-actions">
+                    <a href="/asistan/#panel" class="btn btn-ghost">Devamını okuyun <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
 
         <!-- PAIN -->
-        <section class="section section-alt" id="zorluk">
+        <section class="section" id="zorluk">
             <div class="wrap">
                 <div class="section-head reveal">
+                    <p class="kicker">Diğer hizmetlerimiz</p>
                     <h2>Hekimlik zor. Hasta bulmak artık <span class="serif">daha da zor.</span></h2>
                     <p class="section-lead">Sağlıkta tanıtımın kuralları sıkı. Sosyal medya kalabalık. Gelen mesajlar bekliyor. Ve bütün bunlar muayene saatlerinin arasına sıkışıyor.</p>
                 </div>
@@ -59,46 +159,9 @@ schema:
                     </article>
                     <article class="card reveal">
                         <span class="card-no">03</span>
-                        <h3>Yanlış ajans, kayıp bütçe.</h3>
-                        <p>Mevzuatı bilmeyen bir ajansla geçen her ay hem para hem zaman kaybı demek. Yeni açılmış bir klinik için bu kayıp daha da ağır.</p>
+                        <h3>Doğru ajansı bulmak zor.</h3>
+                        <p>Sağlıkta tanıtımın kendine özgü kuralları var. Bu kuralları bilen bir ajans bulmak, özellikle yeni açılan bir klinik için kolay değil.</p>
                     </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ASİSTAN -->
-        <section class="section" id="asistan-tanitim">
-            <div class="wrap">
-                <div class="section-head section-head-center reveal">
-                    <p class="kicker"><span lang="en">Assistune</span> Asistan</p>
-                    <h2>Kliniğinize gelen her mesaja <span class="serif">ilk dakikada</span> cevap.</h2>
-                </div>
-
-                <ol class="steps steps-home">
-                    <li class="step reveal">
-                        <span class="step-no">01</span>
-                        <h3>Karşılar</h3>
-                        <p>Hasta yazdığı anda yanıt alır. Asistan, yapay zekâ destekli olduğunu en baştan söyler.</p>
-                    </li>
-                    <li class="step reveal">
-                        <span class="step-no">02</span>
-                        <h3>Bilgi verir</h3>
-                        <p>Konum, saatler, randevu süreci ve tedaviler hakkında yalnızca onaylı bilgi kartlarınızı kullanır.</p>
-                    </li>
-                    <li class="step reveal">
-                        <span class="step-no">03</span>
-                        <h3>Ayırır</h3>
-                        <p>Telefon verdi mi, randevu sordu mu, ne zaman gelmek istiyor? Kimin hazır olduğunu görürsünüz.</p>
-                    </li>
-                    <li class="step reveal">
-                        <span class="step-no">04</span>
-                        <h3>Devreder</h3>
-                        <p>Hazır hastayı sekreterinize iletir. Ekibiniz konuşmayı devralınca asistan susar.</p>
-                    </li>
-                </ol>
-                <div class="hero-actions actions-center reveal">
-                    <a href="/asistan/" class="btn btn-ink">Ürünü inceleyin <span aria-hidden="true">→</span></a>
-                    <a href="/asistan/#demo" class="btn btn-ghost">Demo al</a>
                 </div>
             </div>
         </section>
@@ -108,7 +171,7 @@ schema:
             <div class="wrap">
                 <div class="section-head reveal">
                     <p class="kicker">Diğer hizmetlerimiz</p>
-                    <h2>Diğer hizmetlerimizi <span class="serif">inceleyin.</span></h2>
+                    <h2>Hasta sizi bulsun, sosyal medyanız <span class="serif">doğru ellerde</span> büyüsün.</h2>
                 </div>
                 <div class="svc-grid">
                     <a class="svc-card reveal" href="/yapay-zekada-one-cikarma/">
@@ -120,7 +183,7 @@ schema:
                     <a class="svc-card reveal" href="/ajanslar/">
                         <span class="svc-kicker">Büyüyün</span>
                         <h3>Ajans Bul</h3>
-                        <p>Her ajans sağlık mevzuatını bilmez. Sizi klinik, hastane ve sağlık turizmi alanında deneyimli, kurallara hakim ajanslarla buluşturuyoruz.</p>
+                        <p>Sizi sağlık mevzuatına hakim, kaliteli ajanslarla buluşturuyoruz. Neye ihtiyacınız olduğunu önce birlikte belirliyoruz.</p>
                         <span class="svc-more">İnceleyin <span aria-hidden="true">→</span></span>
                     </a>
                 </div>

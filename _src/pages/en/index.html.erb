@@ -1,9 +1,9 @@
 ---
-title: "Assistune | The growth ecosystem for clinics and doctors"
-description: "Let patients find you in AI answers, get every Instagram message answered in the first minute, and grow your social media with agencies that know healthcare advertising rules. All in one place."
+title: "Assistune | The Instagram assistant for doctors and clinics"
+description: "Assistune answers your clinic’s Instagram messages in the first minute, sorts out the patients ready to book and hands them to your receptionist. Plus AI visibility and matching with agencies that know healthcare rules."
 path: "/en/"
 alt: "/"
-og_title: "Grow your clinic, stress-free | Assistune"
+og_title: "Every patient, answered in the first minute | Assistune"
 schema:
   - "@type": "WebSite"
     "@id": "https://assistune.com/en/#website"
@@ -13,34 +13,135 @@ schema:
     publisher:
       "@id": "https://assistune.com/#organization"
 ---
-        <!-- HERO -->
-        <section class="hero hero-home">
-            <div class="wrap">
-                <p class="hero-home-head"><span>The growth ecosystem for clinics and doctors</span><span>Assistant · AI Visibility · Agencies</span></p>
-                <h1>
-                    <span class="serif">Grow your</span>
-                    <span>clinic,</span>
-                    <span class="inverse">stress-free.</span>
-                </h1>
-                <div class="hero-home-grid">
-                    <div class="hero-home-copy">
-                        <p class="lead">Let patients find you in AI answers, <span class="mark">get every message answered in the first minute</span>, and let your social media grow in hands that know the rules. All in one place.</p>
-                        <div class="hero-actions">
-                            <a href="/en/get-started/" class="btn btn-ink">Get started <span aria-hidden="true">→</span></a>
+        <!-- HERO: full-bleed photo, copy on the left, looping sample chats on the right -->
+        <section class="hero hero-full">
+            <picture class="hero-bg">
+                <source srcset="/images/hero.webp" type="image/webp">
+                <img src="/images/hero.jpg" alt="A doctor in a white coat resting comfortably in a chair with eyes closed" width="2000" height="1043" fetchpriority="high" decoding="async">
+            </picture>
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="wrap hero-full-grid">
+                <div class="hero-full-copy">
+                    <p class="hero-home-head"><span>The Instagram assistant for doctors and clinics</span><span>Assistant · AI Visibility · Find an Agency</span></p>
+                    <h1>
+                        <span class="serif">Every patient,</span>
+                        <span>answered in</span>
+                        <span class="inverse">the first minute.</span>
+                    </h1>
+                    <p class="lead">Assistune greets <span class="mark">every patient who writes to your clinic on Instagram</span> with an AI-powered assistant, sorts out who is ready to book and hands them to your receptionist. It doesn’t diagnose or quote prices; your team closes the sale.</p>
+                    <div class="hero-actions">
+                        <a href="/en/assistant/#demo" class="btn btn-ink">Request a demo <span aria-hidden="true">→</span></a>
+                        <a href="#assistant-intro" class="btn btn-ghost">How it works</a>
+                    </div>
+                </div>
+                <div class="chat-loop" data-chat-loop aria-label="Sample Instagram conversations">
+                    <div class="cl-card" aria-hidden="true">
+                        <div class="cl-head">
+                            <span class="cl-ig" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></span>
+                            <div>
+                                <div class="dm-name">Your clinic account</div>
+                                <div class="dm-sub">Instagram · Direct</div>
+                            </div>
+                            <span class="cl-lang" data-cl-lang>EN</span>
+                        </div>
+                        <div class="cl-body" data-cl-body>
+                            <div class="msg msg-in">Hi, what’s your address?</div>
+                            <div class="msg msg-out"><span class="msg-tag">AI assistant</span>Hello! I’m the clinic’s AI assistant. We’re at 12 Klinik St., Teşvikiye, Şişli / Istanbul. We’re open weekdays 09:00–18:00.</div>
+                            <div class="cl-result"><span class="tag tag-info">Just browsing</span></div>
                         </div>
                     </div>
-                    <picture class="hero-photo">
-                        <source srcset="/images/hero.webp" type="image/webp">
-                        <img src="/images/hero.jpg" alt="A doctor in a white coat resting comfortably in a chair with eyes closed" width="2000" height="1043" fetchpriority="high" decoding="async">
-                    </picture>
+                    <script type="application/json" data-cl-data>[{"lang":"EN","msgs":[["in","Hi, what’s your address?"],["out","Hello! I’m the clinic’s AI assistant. We’re at 12 Klinik St., Teşvikiye, Şişli / Istanbul. We’re open weekdays 09:00–18:00."]],"tag":["tag-info","Just browsing"]},{"lang":"EN","msgs":[["in","I have a herniated disc. Would ozone therapy help me?"],["out","That’s something our doctor needs to assess. I’m passing your question to our doctor now; you’ll hear back shortly."]],"tag":["tag-doctor","Doctor request · sent to the doctor"]},{"lang":"TR","msgs":[["in","Merhaba, implant için bilgi alabilir miyim?"],["out","Merhaba! Ben kliniğin yapay zekâ asistanıyım. Ne zaman gelmeyi düşünüyorsunuz?"]],"tag":["tag-hot","Ready to book · Turkish"]},{"lang":"EN","msgs":[["in","Can I book for Saturday?"],["out","We’re open Saturdays 10:00–14:00. Could you leave your number? Our team will call you."],["in","+44 7700 ··· 312"],["out","Thank you, I’m passing it to our team."]],"tag":["tag-hot","Ready to book · sent to receptionist"]},{"lang":"中文","msgs":[["in","你好！请问诊所的地址在哪里？"],["out","您好！我是诊所的AI助手。我们的地址是伊斯坦布尔希什利区 Klinik 街 12 号，工作日 09:00–18:00 营业。"]],"tag":["tag-info","Just browsing · Chinese"]},{"lang":"EN","msgs":[["in","How much is a filling?"],["out","Prices are set at the consultation, based on what you need. Leave your number and our team will call you with the details."]],"tag":["tag-info","Just browsing · price left to the team"]}]</script>
+                </div>
+            </div>
+        </section>
+
+        <section class="proof-band">
+            <div class="wrap">
+                <ul class="proof" aria-label="Setup and security">
+                    <li><strong>Official connection</strong><span>Added through Instagram’s own connection screen.</span></li>
+                    <li><strong>No password</strong><span>We never ask for your Instagram password.</span></li>
+                    <li><strong>15 min</strong><span>Setup time. We prepare your info cards with you.</span></li>
+                    <li><strong>Any language</strong><span>Replies in whatever language the patient writes in.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ASSISTANT -->
+        <section class="section" id="assistant-intro">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <p class="kicker">How it works</p>
+                    <h2>Assistune makes first contact and follows up; <span class="serif">you</span> close the deal.</h2>
+                </div>
+
+                <ol class="steps steps-home">
+                    <li class="step reveal">
+                        <span class="step-no">01</span>
+                        <div class="step-viz step-viz-1" aria-hidden="true">
+                            <div class="msg msg-in">Hi, could I get some info about implants?</div>
+                            <div class="msg msg-out"><span class="msg-tag">AI assistant</span>Hello! I’m the clinic’s AI assistant.</div>
+                        </div>
+                        <h3>Greets</h3>
+                        <p>Patients get a reply the moment they write. The assistant says up front that it’s AI-powered.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step-no">02</span>
+                        <div class="step-viz step-viz-2" aria-hidden="true">
+                            <p class="viz-label">Info cards</p>
+                            <ul class="viz-list">
+                                <li><span>Location</span><span class="viz-ok">✓ Approved</span></li>
+                                <li><span>Opening hours</span><span class="viz-ok">✓ Approved</span></li>
+                                <li><span>Booking process</span><span class="viz-ok">✓ Approved</span></li>
+                                <li><span>Treatment info</span><span class="viz-ok">✓ Approved</span></li>
+                                <li class="viz-muted"><span>Prices</span><span>Left to your team</span></li>
+                            </ul>
+                        </div>
+                        <h3>Informs</h3>
+                        <p>Uses only your approved info cards: location, hours, booking process and treatments.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step-no">03</span>
+                        <div class="step-viz step-viz-3" aria-hidden="true">
+                            <div class="viz-tags"><span class="tag tag-hot">Ready to book</span><span class="tag tag-doctor">Doctor request</span><span class="tag tag-info">Just browsing</span></div>
+                            <div class="chips"><span class="chip">Shared phone</span><span class="chip">Within 1 month</span></div>
+                        </div>
+                        <h3>Sorts</h3>
+                        <p>Did they share a phone number, ask to book, say when they want to come? You see who’s ready.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step-no">04</span>
+                        <div class="step-viz step-viz-4" aria-hidden="true">
+                            <p class="viz-label">Handed to receptionist</p>
+                            <p class="viz-summary">Germany · implant · wants an evening call</p>
+                            <p class="viz-note">Your team took over · assistant is quiet</p>
+                        </div>
+                        <h3>Hands off</h3>
+                        <p>Passes ready patients to your receptionist. Once your team takes over, the assistant goes quiet.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- PANEL -->
+        <section class="section section-alt" id="panel-preview">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <p class="kicker">Panel</p>
+                    <h2>Your team sees every conversation <span class="serif">on one screen.</span></h2>
+                    <p class="section-lead">Which patient is hot, who asked the doctor a question, who needs a callback: it’s all tagged in the inbox.</p>
+                </div>
+<%= partial('panel', view: 'inbox', caption: 'Sample view from the panel. The patient wrote in Spanish; the assistant replied in Spanish, didn’t make anything up and handed the conversation to the team. Names and messages are examples.') %>
+                <div class="hero-actions">
+                    <a href="/en/assistant/#panel" class="btn btn-ghost">Read more <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
 
         <!-- PAIN -->
-        <section class="section section-alt" id="challenge">
+        <section class="section" id="challenge">
             <div class="wrap">
                 <div class="section-head reveal">
+                    <p class="kicker">Our other services</p>
                     <h2>Practicing medicine is hard. Finding patients is <span class="serif">even harder.</span></h2>
                     <p class="section-lead">Healthcare advertising rules are strict. Social media is crowded. Messages keep piling up. And all of it gets squeezed in between appointments.</p>
                 </div>
@@ -57,46 +158,9 @@ schema:
                     </article>
                     <article class="card reveal">
                         <span class="card-no">03</span>
-                        <h3>Wrong agency, wasted budget.</h3>
-                        <p>Every month with an agency that doesn’t know the rules costs you money and time. For a newly opened clinic, that loss hits even harder.</p>
+                        <h3>The right agency is hard to find.</h3>
+                        <p>Healthcare advertising has its own rules. Finding an agency that knows them isn’t easy, especially for a newly opened clinic.</p>
                     </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ASSISTANT -->
-        <section class="section" id="assistant-intro">
-            <div class="wrap">
-                <div class="section-head section-head-center reveal">
-                    <p class="kicker">Assistune Assistant</p>
-                    <h2>Every message to your clinic, answered <span class="serif">in the first minute.</span></h2>
-                </div>
-
-                <ol class="steps steps-home">
-                    <li class="step reveal">
-                        <span class="step-no">01</span>
-                        <h3>Greets</h3>
-                        <p>Patients get a reply the moment they write. The assistant says up front that it’s AI-powered.</p>
-                    </li>
-                    <li class="step reveal">
-                        <span class="step-no">02</span>
-                        <h3>Informs</h3>
-                        <p>Location, hours, booking process and treatments: it answers only from your approved info cards.</p>
-                    </li>
-                    <li class="step reveal">
-                        <span class="step-no">03</span>
-                        <h3>Sorts</h3>
-                        <p>Did they share a phone number? Ask for an appointment? When do they want to come in? You see who’s ready.</p>
-                    </li>
-                    <li class="step reveal">
-                        <span class="step-no">04</span>
-                        <h3>Hands off</h3>
-                        <p>It passes ready patients to your front desk. Once your team takes over, the assistant steps back.</p>
-                    </li>
-                </ol>
-                <div class="hero-actions actions-center reveal">
-                    <a href="/en/assistant/" class="btn btn-ink">Explore the product <span aria-hidden="true">→</span></a>
-                    <a href="/en/assistant/#demo" class="btn btn-ghost">Get a demo</a>
                 </div>
             </div>
         </section>
@@ -106,7 +170,7 @@ schema:
             <div class="wrap">
                 <div class="section-head reveal">
                     <p class="kicker">Our other services</p>
-                    <h2>More ways we help you <span class="serif">grow.</span></h2>
+                    <h2>Let patients find you, and let your social media grow <span class="serif">in the right hands.</span></h2>
                 </div>
                 <div class="svc-grid">
                     <a class="svc-card reveal" href="/en/ai-visibility/">
@@ -118,7 +182,7 @@ schema:
                     <a class="svc-card reveal" href="/en/agencies/">
                         <span class="svc-kicker">Grow</span>
                         <h3>Find an Agency</h3>
-                        <p>Not every agency knows healthcare advertising rules. We connect you with agencies that have real experience with clinics, hospitals and health tourism, and know the rules inside out.</p>
+                        <p>We connect you with quality agencies that know healthcare advertising regulations. First, we work out together what you need.</p>
                         <span class="svc-more">Explore <span aria-hidden="true">→</span></span>
                     </a>
                 </div>

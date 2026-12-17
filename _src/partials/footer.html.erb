@@ -22,6 +22,10 @@
 <%- links[:company].each do |label, href| -%>
             <a href="<%= href %>"><%= h label %></a>
 <%- end -%>
+            <a href="mailto:<%= CONTACT_EMAIL %>"><%= CONTACT_EMAIL %></a>
+<%- unless LINKEDIN_URL.empty? -%>
+            <a href="<%= LINKEDIN_URL %>" rel="noopener" target="_blank">LinkedIn</a>
+<%- end -%>
         </nav>
     </div>
     <div class="wrap footer-bottom">

@@ -1,0 +1,156 @@
+<%-
+  # Assistune paneli: gerçek panel ekranlarından yeniden çizilmiş, anonim örnek görünümler.
+  # İsimler, fotoğraflar, mesajlar ve kimlik numaraları uydurmadır; gerçek hasta verisi yoktur.
+  # view: 'inbox' | 'knowledge' | 'funnel' | 'chat' (tek konuşma, dar alanlar için)
+  tr = !en?
+  nav = tr ? ['Analizler', 'Gelen Kutusu', 'Hastalar', 'Bilgi Deposu', 'Kliniğim'] : ['Analytics', 'Inbox', 'Patients', 'Knowledge', 'My clinic']
+  active = { 'inbox' => 1, 'knowledge' => 3, 'funnel' => 0, 'chat' => 1 }[view]
+  tag_label = tr ? { wait: 'dönüş bekliyor', appt: 'randevu talebi', doc: 'doktor talebi' } : { wait: 'callback pending', appt: 'appointment request', doc: 'doctor request' }
+-%>
+<figure class="pv pv-view-<%= view %>" aria-label="<%= tr ? 'Assistune paneli, örnek görünüm' : 'Assistune panel, sample view' %>">
+    <div class="pv-app" aria-hidden="true">
+        <div class="pv-top">
+            <span class="pv-logo"><img src="/logo.svg" alt="" width="66" height="24"></span>
+            <ul class="pv-nav">
+<%- nav.each_with_index do |n, i| -%>
+                <li<%= ' class="is-on"' if i == active %>><%= n %><%= '<b class="pv-badge">1</b>' if i == 1 %></li>
+<%- end -%>
+            </ul>
+            <span class="pv-me">DR</span>
+        </div>
+<%- if view == 'inbox' -%>
+<%-
+  list = [
+    ['LM', 'Lucía M.', '09:43', 'Puedo transmitir tu solicitud de trasplante capilar…', [:wait], 'hot', true],
+    ['@M', '@mehmet.dnz', '16.12', tr ? 'Teşekkür ederim, adresi aldım.' : 'Thank you, I got the address.', [], 'cold', false],
+    ['ET', 'Elif T.', '16.12', tr ? 'Pazartesi öğleden sonra uygun musunuz?' : 'Are you free on Monday afternoon?', [:appt, :doc], 'hot', false],
+    ['SA', 'Selin A.', '16.12', tr ? '[Gönderi paylaşımı]' : '[Shared a post]', [], 'cold', false],
+    ['BÖ', 'Burak Ö.', '15.12', tr ? '[Gönderi paylaşımı]' : '[Shared a post]', [:appt], 'cold', false],
+  ]
+-%>
+        <div class="pv-inbox">
+            <div class="pv-card pv-list">
+                <div class="pv-search"><%= tr ? 'Sohbet ara…' : 'Search chats…' %></div>
+<%- list.each do |ini, name, time, prev, tags, ring, on| -%>
+                <div class="pv-row<%= ' is-on' if on %>">
+                    <span class="pv-av pv-ring-<%= ring %>"><%= ini %><i class="pv-bot"></i></span>
+                    <span class="pv-row-main">
+                        <span class="pv-row-top"><strong><%= name %></strong><small><%= time %></small></span>
+                        <span class="pv-prev"><%= prev %></span>
+<%- unless tags.empty? -%>
+                        <span class="pv-tags"><%- tags.each do |tg| -%><span class="pv-tag pv-tag-<%= tg %>"><%= tag_label[tg] %></span><%- end -%></span>
+<%- end -%>
+                    </span>
+                </div>
+<%- end -%>
+            </div>
+            <div class="pv-card pv-chat">
+                <div class="pv-chat-head">
+                    <span class="pv-av pv-ring-hot">LM</span>
+                    <span class="pv-chat-who">
+                        <strong>Lucía M.</strong>
+                        <small><%= tr ? 'Hasta ID' : 'Patient ID' %>: •••• •••• 4821</small>
+                        <small><%= tr ? 'Yanıt penceresi: 23 sa 56 dk kaldı' : 'Reply window: 23 h 56 min left' %></small>
+                    </span>
+                    <span class="pv-ai"><%= tr ? 'Yapay zekâ ✓' : 'AI on ✓' %></span>
+                </div>
+                <div class="pv-msgs">
+                    <div class="pv-in">Hola, ¿cuánto dura la recuperación de un trasplante capilar?<small>09:41</small></div>
+                    <div class="pv-in">Me gustaría someterme a un trasplante capilar; ¿qué podemos hacer?<small>09:42</small><span class="pv-tag pv-tag-wait"><%= tr ? 'Dönüş istendi' : 'Callback requested' %></span></div>
+                    <div class="pv-out">Puedo transmitir tu solicitud de trasplante capilar al equipo clínico, que te informará sobre los siguientes pasos. No tengo información confirmada sobre los tratamientos disponibles; el equipo podrá orientarte.<small>09:43</small></div>
+                </div>
+                <div class="pv-compose">
+                    <span class="pv-input"><%= tr ? 'Mesajınızı yazın…' : 'Type your message…' %></span>
+                    <span class="pv-send"><%= tr ? 'Gönder' : 'Send' %></span>
+                </div>
+            </div>
+            <div class="pv-card pv-profile">
+                <span class="pv-av pv-av-lg pv-ring-hot">LM</span>
+                <strong class="pv-pname">Lucía M.</strong>
+                <span class="pv-tags pv-tags-c"><span class="pv-tag pv-tag-hot"><%= tr ? 'Sıcak' : 'Hot' %></span><span class="pv-tag pv-tag-ai"><%= tr ? 'YZ açık' : 'AI on' %></span></span>
+                <span class="pv-seg"><span class="is-on"><%= tr ? 'Sıcak' : 'Hot' %></span><span><%= tr ? 'Soğuk' : 'Cold' %></span></span>
+                <span class="pv-btns"><span><%= tr ? 'Randevu talebi' : 'Appt. request' %></span><span><%= tr ? 'Dr. talebi' : 'Dr. request' %></span></span>
+                <span class="pv-label"><%= tr ? 'Sonuç' : 'Outcome' %></span>
+                <span class="pv-btns"><span><%= tr ? 'Randevu aldı' : 'Booked' %></span><span><%= tr ? 'Ulaşılamadı' : 'Unreachable' %></span></span>
+                <span class="pv-label"><%= tr ? 'Hasta bilgileri' : 'Patient info' %></span>
+                <span class="pv-kv"><span><%= tr ? 'Randevu talebi' : 'Appt. request' %></span><em><%= tr ? 'Yok' : 'None' %></em></span>
+                <span class="pv-kv"><span><%= tr ? 'Randevu verildi' : 'Appt. given' %></span><em><%= tr ? 'Bekliyor' : 'Pending' %></em></span>
+                <span class="pv-kv"><span><%= tr ? 'İlk temas' : 'First contact' %></span><em>16.12.2026</em></span>
+            </div>
+        </div>
+<%- elsif view == 'knowledge' -%>
+<%-
+  rows = tr ? [
+    ['Hafta sonu açık mısınız?', 'Cumartesi 10:00–14:00 arası açığız.', true],
+    ['Otopark var mı?', 'Binanın önünde ücretsiz otopark var.', true],
+    ['Saç ekiminden sonra ne zaman işe dönebilirim?', 'Bu konuyu muayenede doktorumuz değerlendirir.', false],
+  ] : [
+    ['Are you open at weekends?', 'We’re open on Saturdays, 10:00–14:00.', true],
+    ['Is there parking?', 'There’s free parking in front of the building.', true],
+    ['When can I go back to work after a hair transplant?', 'Our doctor will assess this at your consultation.', false],
+  ]
+-%>
+        <div class="pv-card pv-kb">
+            <strong class="pv-h"><%= tr ? 'Soru-Cevap' : 'Q&amp;A' %></strong>
+            <small class="pv-sub"><%= tr ? 'Yeni kayıt taslak olarak eklenir; bot, doktor onayladıktan sonra kullanır.' : 'New entries are added as drafts; the bot uses them only after the doctor approves.' %></small>
+<%- rows.each do |q, a, ok| -%>
+            <div class="pv-kb-row">
+                <span class="pv-kb-q"><strong><%= q %></strong><span><%= a %></span></span>
+                <span class="pv-tag <%= ok ? 'pv-tag-ok' : 'pv-tag-draft' %>"><%= ok ? (tr ? 'Onaylı · bot kullanır' : 'Approved · bot uses it') : (tr ? 'Taslak · bot kullanmaz' : 'Draft · bot won’t use it') %></span>
+            </div>
+<%- end -%>
+        </div>
+<%- elsif view == 'funnel' -%>
+<%-
+  steps = tr ? ['Toplam', 'Sıcak', 'Randevu talebi', 'Randevu aldı', 'Kliniğe geldi'] : ['Total', 'Hot', 'Appt. request', 'Booked', 'Visited']
+  vals = [120, 46, 31, 22, 17]
+-%>
+        <div class="pv-card pv-funnel">
+            <strong class="pv-h"><%= tr ? 'Hasta dönüşüm hunisi' : 'Patient conversion funnel' %> <span class="pv-tag pv-tag-ai"><%= tr ? '5 adım' : '5 steps' %></span></strong>
+            <small class="pv-sub"><%= tr ? 'İlk temastan kliniğe gelişe kadar' : 'From first contact to the clinic visit' %></small>
+            <div class="pv-steps">
+<%- steps.each_with_index do |s, i| -%>
+                <span class="pv-step"><small><%= i + 1 %>. <%= s %></small><strong><%= vals[i] %></strong><i style="height: <%= (vals[i] * 100.0 / vals[0]).round %>%"></i></span>
+<%- end -%>
+            </div>
+        </div>
+<%- elsif view == 'chat' -%>
+<%-
+  msgs = tr ? [
+    ['in', 'Merhaba, implant için bilgi alabilir miyim? Almanya’dan geleceğim.', '09:41'],
+    ['out', 'Merhaba! Ben kliniğin yapay zekâ asistanıyım. İmplant süreci hakkında bilgi verebilirim. Ne zaman gelmeyi düşünüyorsunuz?', '09:41'],
+    ['in', '1 ay içinde. Akşam arayabilir misiniz? +49 ··· ··· 42', '09:42'],
+    ['out', 'Tabii. Numaranızı ekibimize iletiyorum, sizi akşam saatlerinde arayacaklar.', '09:42'],
+  ] : [
+    ['in', 'Hi, could I get some info about implants? I’d be coming from Germany.', '09:41'],
+    ['out', 'Hi! I’m the clinic’s AI assistant. I can tell you about the implant process. When are you thinking of coming?', '09:41'],
+    ['in', 'Within a month. Could you call me in the evening? +49 ··· ··· 42', '09:42'],
+    ['out', 'Of course. I’m passing your number to our team, and they’ll call you in the evening.', '09:42'],
+  ]
+-%>
+        <div class="pv-card pv-chat">
+            <div class="pv-chat-head">
+                <span class="pv-av pv-ring-hot">HK</span>
+                <span class="pv-chat-who">
+                    <strong>Hannah K.</strong>
+                    <small><%= tr ? 'Hasta ID' : 'Patient ID' %>: •••• •••• 3107</small>
+                    <small><%= tr ? 'Yanıt penceresi: 23 sa 58 dk kaldı' : 'Reply window: 23 h 58 min left' %></small>
+                </span>
+                <span class="pv-ai"><%= tr ? 'Yapay zekâ ✓' : 'AI on ✓' %></span>
+            </div>
+            <div class="pv-msgs">
+<%- msgs.each do |who, text, time| -%>
+                <div class="pv-<%= who %>"><%= text %><small><%= time %></small></div>
+<%- end -%>
+            </div>
+            <div class="pv-handoff">
+                <span class="pv-tags"><span class="pv-tag pv-tag-hot"><%= tr ? 'Sıcak' : 'Hot' %></span><span class="pv-tag pv-tag-appt"><%= tag_label[:appt] %></span><span class="pv-tag pv-tag-draft"><%= tr ? 'Sekretere devredildi' : 'Handed to receptionist' %></span></span>
+                <span class="pv-handoff-sum"><%= tr ? 'Almanya · implant · 1 ay içinde · akşam aranmak istiyor' : 'Germany · implant · within 1 month · wants an evening call' %></span>
+            </div>
+        </div>
+<%- end -%>
+    </div>
+<%- if defined?(caption) && caption -%>
+    <figcaption class="pv-cap"><%= caption %></figcaption>
+<%- end -%>
+</figure>
