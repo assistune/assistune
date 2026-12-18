@@ -1270,3 +1270,88 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .dm, .handoff, .form, .menu-panel, .lang-list, .sort-card, .tools, .checklist,
 .book-cal, .step-viz, .case, .hero-photo { border-radius: var(--r-md); }
 .hero-photo, .book-weeks { overflow: hidden; }
+
+/* ---------- Katmanlı tasarım: çizgiler yerine gölge ve katman (2026-12-18) ---------- */
+:root {
+    --shadow-1: 0 1px 2px rgba(11, 8, 12, .04), 0 8px 24px -12px rgba(38, 29, 40, .16);
+    --shadow-hover: 0 2px 4px rgba(11, 8, 12, .05), 0 22px 44px -20px rgba(38, 29, 40, .3);
+}
+
+/* Ayırıcı çizgileri kaldır */
+.band, .section-head, .step, .features, .feature, .who-card, .rule-col, .rule-col li,
+.faq, .faq details, .demo-copy .kicker, .split-copy .kicker, .footer, .footer-bottom,
+.card, .card-link:hover, .hero-home-head, .hero-home-copy, .why p, .loss, .loss li,
+.picker, .pick-body, .post-meta, .toc ol, .toc li, .prose h2, .related, .post-card,
+.actions-center, .tool-row, .checklist-title, .checklist-row, .viz-list li,
+.step-viz .viz-note, .menu-panel li + li a, .dm-head, .handoff-top,
+.book-days, .book-day, .book-slot, .proof, .proof li, .problem-item,
+.dm, .handoff, .form, .tools, .checklist, .book-cal, .step-viz, .sort-card,
+.menu-panel, .lang-list, .chip, .cl-lang { border: 0 !important; }
+.sort-card-head { border-top-width: 6px; }
+.nav { border-bottom: 0; box-shadow: 0 1px 0 rgba(10, 10, 10, .04), 0 10px 30px -22px rgba(38, 29, 40, .35); }
+.section-head { padding-top: 0; }
+.hero-home-head { padding-bottom: 0; }
+.hero-home-copy, .split-copy .kicker, .demo-copy .kicker, .post-meta { padding-top: 0; }
+.prose h2 { padding-top: 0; }
+.chip, .cl-lang { background: var(--paper-2); }
+
+/* Kart katmanları */
+.proof, .problem-grid, .features, .steps, .who, .rules, .cards-3, .cards-4, .post-cards, .why, .sorts { gap: 16px; }
+.proof li, .problem-item, .feature, .who-card, .rule-col, .card, .post-card, .why p, .steps:not(.steps-home) .step,
+.dm, .handoff, .form, .tools, .checklist, .book-cal, .step-viz, .sort-card, .menu-panel, .lang-list {
+    background: var(--surface); border-radius: var(--r-md); box-shadow: var(--shadow-1);
+}
+.proof li, .proof li + li { padding: 22px 24px; }
+.problem-item, .problem-item + .problem-item { padding: 36px 32px 40px; }
+.band { background: transparent; }
+.feature, .feature:not(:nth-child(3n + 1)), .feature:nth-child(even) { padding: 28px 28px 32px; }
+.who-card, .rule-col, .card, .post-card, .why p, .steps:not(.steps-home) .step { padding: 28px; }
+.card-link, .post-card { transition: box-shadow .3s var(--ease-out), transform .3s var(--ease-out); }
+.card-link:hover, .post-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.step-viz-4 { box-shadow: var(--shadow-hover); }
+.section-alt .proof li, .section-alt .feature, .section-alt .card, .section-alt .who-card, .section-alt .rule-col,
+.section-alt .why p, .section-alt .step, .related .post-card { background: var(--paper); }
+
+/* Liste satırları: çizgi yerine boşluk ve zemin tonu */
+.rule-col li { padding: 10px 0; }
+.loss { display: grid; gap: 10px; }
+.loss li { background: var(--surface); border-radius: var(--r-md); box-shadow: var(--shadow-1); padding: 22px 24px; }
+.faq { display: grid; gap: 10px; }
+.faq details { background: var(--surface); border-radius: var(--r-md); box-shadow: var(--shadow-1); padding: 0 24px; }
+.faq summary::before, .faq summary::after { right: 0; }
+.faq details p { padding-right: 24px; }
+.toc ol { gap: 2px; }
+.toc a { padding: 10px 12px; border-radius: var(--r-sm); }
+.toc a:hover { background: var(--surface); }
+.checklist-row, .tool-row { padding: 12px 0; }
+.menu-panel { padding: 6px; }
+.menu-panel a { border-radius: var(--r-sm); }
+
+/* Seçim kutuları ve takvim: ayrı karolar */
+.picker { gap: 10px; }
+.pick-body { border-radius: var(--r-md); box-shadow: var(--shadow-1); }
+.book-days { gap: 8px; }
+.book-day { background: var(--paper); border-radius: var(--r-sm); }
+.book-slot { background: var(--paper); }
+
+/* Form alanları: alt çizgi yerine dolgu */
+.field input, .field select, .field textarea {
+    border-bottom: 0; background: var(--paper); border-radius: var(--r-sm); padding: 12px 14px;
+}
+.field input:focus, .field select:focus, .field textarea:focus { box-shadow: 0 0 0 2px var(--ink); background: var(--surface); }
+
+/* Alt bilgi: üst çizgi yerine hafif gölgeli katman */
+.footer { background: var(--surface); box-shadow: 0 -18px 40px -34px rgba(38, 29, 40, .45); }
+
+@media (max-width: 1080px) { .proof li:nth-child(3) { padding-left: 24px; } }
+@media (max-width: 640px) { .proof li, .proof li + li { padding: 18px 20px; } }
+.svc-card { border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-hover); transition: background-color .3s ease, transform .3s var(--ease-out); }
+.svc-card:hover { transform: translateY(-2px); }
+.svc-more { border-top: 0; padding-top: 8px; }
+.section-alt .form { background: var(--surface); }
+.section-alt .form .field input, .section-alt .form .field select, .section-alt .form .field textarea { background: var(--paper); }
+@media (max-width: 1080px) {
+    .menu, .menu-item { border: 0 !important; }
+    .menu-list { gap: 6px; }
+    .menu-item { background: var(--surface); border-radius: var(--r-md); padding: 0 16px; box-shadow: var(--shadow-1); }
+}
