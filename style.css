@@ -1287,7 +1287,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .book-days, .book-day, .book-slot, .proof, .proof li, .problem-item,
 .dm, .handoff, .form, .tools, .checklist, .book-cal, .step-viz, .sort-card,
 .menu-panel, .lang-list, .chip, .cl-lang { border: 0 !important; }
-.sort-card-head { border-top-width: 6px; }
+.sort-card-head { border-top: 0 !important; }
 .nav { border-bottom: 0; box-shadow: 0 1px 0 rgba(10, 10, 10, .04), 0 10px 30px -22px rgba(38, 29, 40, .35); }
 .section-head { padding-top: 0; }
 .hero-home-head { padding-bottom: 0; }
@@ -1354,4 +1354,14 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     .menu, .menu-item { border: 0 !important; }
     .menu-list { gap: 6px; }
     .menu-item { background: var(--surface); border-radius: var(--r-md); padding: 0 16px; box-shadow: var(--shadow-1); }
+}
+
+/* Renkli kenar şeritleri yok: kartlar rengi sadece içerikte (etiket, vurgu) taşır (2026-12-18) */
+.svc-card, .svc-card + .svc-card, .case, .post-cta, .book-done, .callout { border-top: 0 !important; }
+.case, .post-cta, .book-done { border-radius: var(--r-md); box-shadow: var(--shadow-hover); }
+.book-done { box-shadow: var(--shadow-1); }
+.callout { padding-top: 0; }
+@media (max-width: 1080px) {
+    .menu-panel a, .menu-panel a:hover { box-shadow: none; }
+    .menu-panel a:hover { background: var(--paper); }
 }
