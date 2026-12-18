@@ -134,8 +134,8 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 }
 
 /* Colour code squares (packaging): replace the old glowing dots. */
-.dot { width: 10px; height: 10px; display: inline-block; flex-shrink: 0; border-radius: 0; }
-.dot-lime { background: var(--lime); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.25); }
+.dot { width: 7px; height: 7px; display: inline-block; flex-shrink: 0; border-radius: 50%; }
+.dot-lime { background: var(--ink); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -277,7 +277,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .section-head > .kicker { grid-column: 1 / span 3; grid-row: 1 / span 4; align-self: start; margin: 0; padding-top: 0.55em; }
 .section-head > h2 { max-width: 16em; }
 .kicker { color: var(--ink-3); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
-.kicker::before { content: ""; width: 8px; height: 8px; background: currentColor; flex-shrink: 0; }
+.kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 .kicker-light { color: var(--on-plum-3); }
 .section h2 { font-size: clamp(32px, 4.4vw, 64px); letter-spacing: -0.04em; line-height: 1.02; }
 .section-lead { font-size: clamp(17px, 1.3vw, 19px); color: var(--ink-2); margin-top: 24px; max-width: 38em; }
@@ -1025,7 +1025,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     display: flex; align-items: center; gap: 10px;
     font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .02em; text-transform: uppercase;
 }
-.proof strong::before { content: ""; width: 8px; height: 8px; background: var(--lime); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.25); flex-shrink: 0; }
+.proof strong::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); flex-shrink: 0; }
 .proof span { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); max-width: 22em; }
 
 .steps-home .step h3 { margin: 24px 0 10px; }
