@@ -1261,3 +1261,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .pv-view-chat .pv-in, .pv-view-chat .pv-out { max-width: 86%; }
 .pv-handoff { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--pv-line); }
 .pv-handoff-sum { font-weight: 600; font-size: 12.5px; }
+
+/* ---------- Yuvarlak köşe denemesi (2026-12-18) ---------- */
+:root { --r-sm: 8px; --r-md: 14px; }
+.btn, .tag, .chip, .cl-lang, .radio-pill span, .book-change, .book-weeks { border-radius: 999px; }
+.menu-caret, .nav-toggle { border-radius: 50%; }
+.book-slot, .pick-body::after, .avatar { border-radius: var(--r-sm); }
+.dm, .handoff, .form, .menu-panel, .lang-list, .sort-card, .tools, .checklist,
+.book-cal, .step-viz, .case, .hero-photo { border-radius: var(--r-md); }
+.hero-photo, .book-weeks { overflow: hidden; }
