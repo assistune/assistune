@@ -82,7 +82,7 @@ const I18N = {
 }[LANG];
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
-const desktopNav = window.matchMedia('(min-width: 1025px)');
+const desktopNav = window.matchMedia('(min-width: 1081px)');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -92,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
     initLangMenu();
     initReveal();
+    initFaq();
     initServicePicker();
     document.querySelectorAll('[data-lead-form]').forEach(initLeadForm);
     document.querySelectorAll('[data-booking]').forEach(initBooking);
@@ -245,6 +246,70 @@ function initReveal() {
         });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     els.forEach((el) => io.observe(el));
+}
+
+/* ------------------------------------------------------------------- faq */
+
+// Critically damped spring (no overshoot) on each card's --p. A click only changes
+// the target: position and velocity carry on, so it can be reversed at any moment.
+function initFaq() {
+    const OMEGA = (2 * Math.PI) / 0.35; // response: 0.35 s
+    document.querySelectorAll('.faq details').forEach((card) => {
+        const body = card.querySelector('.faq-body');
+        let x = card.open ? 1 : 0;
+        let v = 0;
+        let target = x;
+        let frame = 0;
+        let last = 0;
+
+        // At rest nothing stays inline: the browser's own open/closed state rules.
+        const settle = () => {
+            cancelAnimationFrame(frame);
+            frame = 0;
+            x = target;
+            v = 0;
+            card.open = target === 1;
+            card.style.removeProperty('--p');
+            body.style.height = '';
+        };
+        const paint = () => {
+            card.style.setProperty('--p', x.toFixed(4));
+            body.style.height = `${x * body.scrollHeight}px`;
+        };
+        const tick = (now) => {
+            const dt = Math.max(0, now - last) / 1000; // exact at any frame rate
+            last = now;
+            const d = x - target;
+            const k = (v + OMEGA * d) * dt;
+            const decay = Math.exp(-OMEGA * dt);
+            v = (v - OMEGA * k) * decay;
+            x = Math.min(1, Math.max(0, target + (d + k) * decay));
+            if (Math.abs(x - target) < 0.002 && Math.abs(v) < 0.02) {
+                settle();
+                return;
+            }
+            paint();
+            frame = requestAnimationFrame(tick);
+        };
+
+        card.querySelector('summary').addEventListener('click', (e) => {
+            if (reduceMotion.matches) return; // native toggle, CSS cross-fade
+            e.preventDefault();
+            target = target ? 0 : 1;
+            card.classList.toggle('is-open', target === 1);
+            if (frame) return;
+            card.open = true;
+            paint();
+            last = performance.now();
+            frame = requestAnimationFrame(tick);
+        });
+        // Opened without a click here (find in page, reduced motion): stay in sync.
+        card.addEventListener('toggle', () => {
+            if (frame) return;
+            x = target = card.open ? 1 : 0;
+            card.classList.toggle('is-open', card.open);
+        });
+    });
 }
 
 /* ------------------------------------------------------------------- UTM */
@@ -464,38 +529,48 @@ function initBooking(root) {
             const first = days.find((d) => d.slots.some(isOpen));
             dayIndex = first ? first.index : 0;
         }
-        daysEl.innerHTML = '';
+        // Buttons are reused, never rebuilt: focus stays put and the press can finish.
         days.forEach((d) => {
             const open = d.slots.filter(isOpen).length;
             const date = new Date(d.dayMs + BK.offset);
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'book-day';
+            let b = daysEl.children[d.index];
+            if (!b) {
+                b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'book-day';
+                b.innerHTML = '<span class="bd-name"></span><span class="bd-num"></span><span class="bd-mon"></span>';
+                b.addEventListener('click', () => { dayIndex = d.index; renderDays(); });
+                daysEl.appendChild(b);
+            }
             b.disabled = open === 0;
             b.setAttribute('aria-pressed', String(d.index === dayIndex));
-            b.innerHTML = `<span class="bd-name">${BK.short[d.index]}</span><span class="bd-num">${date.getUTCDate()}</span><span class="bd-mon">${BK.months[date.getUTCMonth()].slice(0, 3)}</span>`;
+            b.children[0].textContent = BK.short[d.index];
+            b.children[1].textContent = date.getUTCDate();
+            b.children[2].textContent = BK.months[date.getUTCMonth()].slice(0, 3);
             b.setAttribute('aria-label', `${bkLabel(d.dayMs).day}${open ? I18N.freeSlots(open) : I18N.noFreeSlots}`);
-            b.addEventListener('click', () => { dayIndex = d.index; renderDays(); });
-            daysEl.appendChild(b);
         });
         renderSlots(days[dayIndex]);
     }
 
     function renderSlots(day) {
-        slotsEl.innerHTML = '';
         const open = day.slots.filter(isOpen);
         dayTitle.textContent = open.length ? bkLabel(day.dayMs).day : I18N.weekFull;
-        if (!open.length) return;
-        day.slots.forEach((ms) => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'book-slot';
+        if (!open.length) { slotsEl.replaceChildren(); return; }
+        day.slots.forEach((ms, i) => {
+            let b = slotsEl.children[i];
+            if (!b) {
+                b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'book-slot';
+                b.addEventListener('click', () => pick(+b.dataset.ms));
+                slotsEl.appendChild(b);
+            }
+            b.dataset.ms = ms;
             b.textContent = bkLabel(ms).time.split('–')[0];
             b.disabled = !isOpen(ms);
             b.setAttribute('aria-pressed', String(slot === ms));
             if (b.disabled) b.setAttribute('aria-label', `${b.textContent}, ${I18N.taken}`);
-            b.addEventListener('click', () => pick(ms));
-            slotsEl.appendChild(b);
+            else b.removeAttribute('aria-label');
         });
     }
 

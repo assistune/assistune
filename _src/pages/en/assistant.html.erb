@@ -270,8 +270,8 @@ og_title: "Assistune Assistant: every message to your clinic, answered in the fi
                 <div class="faq">
 <%- faq.each do |q, a| -%>
                     <details>
-                        <summary><%= h q %></summary>
-                        <p><%= h a %></p>
+                        <summary><%= h q %><span class="faq-icon" aria-hidden="true"></span></summary>
+                        <div class="faq-body"><p><%= h a %></p></div>
                     </details>
 <%- end -%>
                 </div>
